@@ -2,9 +2,9 @@
 
 Philosophy Lab is a static, browser-based philosophy learning and research workspace.
 
-## V5.5 architecture foundation
+## V5.6 guided learning and workspace foundation
 
-The V5.5 workspace shell reorganizes the existing course and research tools into six workspaces:
+The V5.5 workspace shell reorganizes the existing course and research tools into six workspaces. V5.6 adds a guided learning path across the existing seven modules and 28 foundational lessons.
 
 1. Learning
 2. Concepts & Knowledge
@@ -17,7 +17,7 @@ The legacy learning modules remain in index.html during this gradual migration. 
 
 ## Run locally
 
-Open index.html in a modern browser. The current application and its learning content remain client-side. The V5.5 shell is loaded from assets/js/v55-shell.js.
+Open index.html in a modern browser. The current application and its learning content remain client-side. The V5.5 shell is loaded from assets/js/v55-shell.js; the V5.6 guided learning path is loaded from assets/js/v56-learning-path.js.
 
 ## Test
 
