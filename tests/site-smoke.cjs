@@ -31,5 +31,5 @@ assert.match(shell, /learningPathV56/);
 assert.match(shell, /V5\.6/);
 assert.match(workflow, /node tests\/site-smoke\.cjs/);
 assert.match(workflow, /pull_request:/);
-assert.match(workflow, /if: github\\.run_attempt == 1/, "deployment retries must reuse the original Pages artifact");
+assert.match(workflow, /if: github[.]run_attempt == 1/, "deployment retries must reuse the original Pages artifact");
 console.log("Philosophy Lab V5.6 smoke tests passed.");
