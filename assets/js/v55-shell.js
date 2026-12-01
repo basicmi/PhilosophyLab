@@ -2,7 +2,7 @@
   "use strict";
   const workspaces = [
     { id:"learning", icon:"✦", title:"学习中心", desc:"课程、复习与学习路径。循序建立概念基础，而不是只浏览知识点。", tools:[
-      ["继续基础课程","showBase","从第一节基础课开始"],["进阶课程","advancedHome","进入进阶课程体系"],["学习仪表盘","learningDashboard","检查学习进度"],["自适应学习路径","learningPath","规划下一步学习"],["概念闪卡","flashcards","主动回忆关键概念"],["专注学习","focusStudio","开始一段专注学习"],["复习中心","review","检查到期复习"],["深度学习复盘","deepStudyOverview","检验理解与迁移"]
+      ["开始基础课程","showBase","从第一节基础课开始"],["进阶课程","advancedHome","进入进阶课程体系"],["学习仪表盘","learningDashboard","检查学习进度"],["自适应学习路径","learningPath","规划下一步学习"],["概念闪卡","flashcards","主动回忆关键概念"],["专注学习","focusStudio","开始一段专注学习"],["复习中心","review","检查到期复习"],["深度学习复盘","deepStudyOverview","检验理解与迁移"]
     ]},
     { id:"concepts", icon:"◇", title:"概念与知识", desc:"理解概念之间的联系、哲学家的分歧和思想史的发展。", tools:[
       ["中英文术语","glossary","检索哲学术语"],["知识图谱","knowledgeMap","查看课程与概念连接"],["概念关系探索","conceptExplorer","探索概念关联"],["哲学家关系图","philosopherMap","查看思想影响与分歧"],["哲学史时间线","historyTimeline","追踪思想史发展"],["哲学家比较","thinkerCompare41","比较哲学家的立场"],["经典原著精读","classicsRoom","进入经典阅读"],["科学与哲学","sciencePhilosophyLab","探索跨学科问题"]
@@ -65,7 +65,7 @@
     document.title="Philosophy Lab V5.5 · 个人哲学研究系统";
   }
   window.v55Open=function(key){const fn=actions[key];if(typeof fn!=="function"){console.warn("Unknown Philosophy Lab action:",key);return;}document.body.classList.remove("v55-home");fn();};
-  window.v55Filter=function(query){const q=String(query||"").trim().toLowerCase();let shown=0;document.querySelectorAll(".v55-workspace").forEach(function(card){let n=0;card.querySelectorAll(".v55-tool").forEach(function(tool){const match=!q||tool.dataset.search.indexOf(q)>=0||card.innerText.toLowerCase().indexOf(q)>=0;tool.hidden=!match;if(match)n++;});card.hidden=n===0;if(n)shown++;});const empty=document.getElementById("v55-empty");if(empty)empty.style.display=shown?"none":"block";};
+  window.v55Filter=function(query){const q=String(query||"").trim().toLowerCase();let shown=0;document.querySelectorAll(".v55-workspace").forEach(function(card){let n=0;card.querySelectorAll(".v55-tool").forEach(function(tool){const match=!q||tool.dataset.search.indexOf(q)>=0||card.querySelector("h3").innerText.toLowerCase().indexOf(q)>=0;tool.hidden=!match;if(match)n++;});card.hidden=n===0;if(n)shown++;});const empty=document.getElementById("v55-empty");if(empty)empty.style.display=shown?"none":"block";};
   window.v55LegacyHome=function(){document.body.classList.remove("v55-home");if(typeof window.v55LegacyHomeFn==="function")window.v55LegacyHomeFn();};
   window.v55LegacyHomeFn=window.home;
   window.home=renderHome;
