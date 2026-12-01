@@ -31,6 +31,7 @@ jobs:
       - name: Syntax and smoke tests
         run: |
           node --check assets/js/v55-shell.js
+          node --check assets/js/v56-learning-path.js
           node tests/site-smoke.cjs
 
   deploy:
@@ -46,6 +47,7 @@ jobs:
       - name: Verify site entry point
         run: test -s index.html
       - name: Upload site
+        if: github.run_attempt == 1
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
