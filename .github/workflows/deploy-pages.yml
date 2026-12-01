@@ -3,6 +3,8 @@ name: Deploy Philosophy Lab to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'index.html'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Verify site entry point
+        run: test -s index.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
