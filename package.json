@@ -1,0 +1,9 @@
+{
+  "name": "philosophy-lab",
+  "version": "5.5.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/site-smoke.cjs",
+    "check": "node --check assets/js/v55-shell.js"
+  }
+}

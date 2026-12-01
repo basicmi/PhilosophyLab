@@ -1,22 +1,40 @@
 # Philosophy Lab
 
-A static, browser-based philosophy learning and reasoning workspace.
+Philosophy Lab is a static, browser-based philosophy learning and research workspace.
+
+## V5.5 architecture foundation
+
+The V5.5 workspace shell reorganizes the existing course and research tools into six workspaces:
+
+1. Learning
+2. Concepts & Knowledge
+3. Logic & Arguments
+4. Research
+5. Dialogue & Thought Experiments
+6. Personal Philosophy Archive
+
+The legacy learning modules remain in index.html during this gradual migration. The new workspace is an entry-point and navigation layer; it does not replace course content or change the existing local-storage schema.
+
+## Run locally
+
+Open index.html in a modern browser. The current application and its learning content remain client-side. The V5.5 shell is loaded from assets/js/v55-shell.js.
+
+## Test
+
+Requires Node.js 20 or later:
+
+    npm test
+    npm run check
+
+The smoke test parses the inline legacy JavaScript and the V5.5 shell, checks the workspace registry, and verifies that the GitHub Actions workflow includes pull-request validation.
 
 ## Publish with GitHub Pages
 
-This repository is configured to deploy the repository root to GitHub Pages whenever a commit is pushed to `main`.
+Pushes to main run validation before deployment. Pull requests run the same validation without deploying the site.
 
-1. Put the latest Philosophy Lab single-file application at the repository root and name it **`index.html`**.
-2. Commit and push to `main`.
-3. Open **Actions** and wait for **Deploy Philosophy Lab to GitHub Pages** to finish.
-4. The Pages URL will be shown in the workflow's deployment summary. It normally has the form:
-   `https://basicmi.github.io/PhilosophyLab/`
+## Data and privacy
 
-The workflow attempts to enable GitHub Pages automatically. If GitHub requires a one-time manual selection, open **Settings → Pages → Build and deployment**, choose **GitHub Actions**, and save.
-
-## Notes
-
-- This is a static site. No application server or database is required.
-- User-side progress is stored in the browser's local storage. It is local to that browser/device and is not automatically synchronized.
-- AI-assisted features require the user's own compatible model endpoint and configuration. A locally hosted endpoint may need CORS configuration to allow requests from the GitHub Pages origin.
-- Never commit API keys, passwords, or other secrets into this public repository.
+- Learning progress is stored in browser local storage and is not automatically synchronized between devices.
+- Export a backup before clearing browser data or moving to another browser/device.
+- AI-assisted features require a user-configured compatible endpoint.
+- Never commit API keys, passwords, personal research notes, or exported backups to this public repository.
