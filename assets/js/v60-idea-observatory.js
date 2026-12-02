@@ -33,7 +33,7 @@ return obj;
 async function runAIAnalysis(x){
 const status=$("io-ai-status"),button=$("io-ai-analyze");if(!status||!button)return;
 let cfg={};try{const state=JSON.parse(localStorage.getItem("philosophy-course-v1")||"{}");cfg=state.localMentor51?.config||{};}catch(e){}
-const base=String(cfg.baseUrl||"").trim().replace(/\\/+$/,"").replace(/\\/chat\\/completions$/,"").replace(/\\/models$/,""),model=String(cfg.model||"").trim(),key=window.__v51ApiKey||"";
+const base=String(cfg.baseUrl||"").trim().replace(/\/+$/,"").replace(/\/chat\/completions$/,"").replace(/\/models$/,""),model=String(cfg.model||"").trim(),key=window.__v51ApiKey||"";
 if(!base||!model){status.textContent="请先进入 V5.1 本地 AI 导师，配置并保存兼容接口地址和模型 ID。";return;}
 const source=String(x.raw||x.claim||"").trim();if(!source){status.textContent="缺少原始摘录或核心内容，无法进行有依据的分析。";return;}
 button.disabled=true;status.textContent="正在分析观点……原始材料不会被覆盖。";
