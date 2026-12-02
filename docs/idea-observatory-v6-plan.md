@@ -11,7 +11,8 @@
 ## Delivery
 - V6.0.1 (this slice): manual import, eight Wolfram Talk pilot cards, argument/questions/counterargument, discussion notes, explicit accept/archive, JSON export.
 - V6.0.2 (this PR): AI-assisted decomposition using the V5.1 configured OpenAI-compatible endpoint. Draft fields: claim, argument, assumptions, evidence needs, objections, questions, scope limits, tags. Original excerpt remains immutable; draft is marked unreviewed and is not auto-promoted.
-- V6.0.3 (this PR): configurable RSS sources and weekly GitHub Actions discovery. Metadata-only mode works without AI secrets; candidate snapshots are public, while user review notes remain local.
+- V6.0.3 (merged): configurable RSS sources and weekly GitHub Actions discovery. Metadata-only mode works without AI secrets; candidate snapshots are public, while user review notes remain local.
+- V6.0.4 (this PR): compare AI-decomposed candidates with the existing personal viewpoint graph; propose graph links, bounded novelty categories, and counter-position search leads. Each graph edge requires explicit user confirmation.
 - V6.0.4: connect accepted candidates to Socratic tutor, debate studio, and viewpoint journal; preserve position history.
 - V6.1: explicit concept/idea/source relationships and human-reviewed links into the formal knowledge base.
 
