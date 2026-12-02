@@ -51,7 +51,7 @@ assert.match(ideaScript, /new_question/);
 assert.match(ideaScript, /真实存在的 targetId/);
 assert.match(ideaScript, /reviewed:false/);
 assert.match(ideaScript, /function renderAIAnalysis/);
-assert.match(ideaScript, /AI 拆解 \\+ 思想关联分析/);
+assert.ok(ideaScript.includes("AI 拆解 + 思想关联分析"));
 assert.match(ideaScript, /原始材料不会被覆盖/);
 const sandbox = { window: {} };
 vm.runInNewContext(pathScript, sandbox);
