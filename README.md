@@ -36,3 +36,7 @@ AI decomposition can now compare a candidate with the user's existing personal v
 
 ### V6.1 personal position evolution journal
 Once an idea is explicitly accepted, the archive records an initial position snapshot. In the accepted-ideas view, the user can append a new version with the revised position, reason for the change, optional evidence/source reference, and confidence. Earlier snapshots remain intact; the current position is updated to the latest version. This is a user-authored history, not an AI-generated judgement. Export includes the full history.
+
+
+### V6.2 reviewed knowledge links
+Accepted Idea Observatory entries can now be connected to existing personal viewpoint graph nodes. The user selects the target node, relationship type (support, challenge, dependency, evidence, qualification, revision, or related), and a rationale. The app requires an explicit confirmation and a non-empty rationale, validates the target still exists, prevents duplicate edges, and records the reviewed relationship in both the course graph and the accepted idea's local record. No AI-generated relation is auto-accepted. The connection panel is available in the accepted-ideas view; links and their rationale are included in the JSON export.
