@@ -1,6 +1,12 @@
 name: Idea Observatory discovery
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'config/idea-discovery-sources.json'
+      - 'scripts/discover_ideas.py'
+      - '.github/workflows/idea-discovery.yml'
   schedule:
     - cron: "17 8 * * 2"
   workflow_dispatch:
