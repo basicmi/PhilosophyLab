@@ -1,8 +1,45 @@
 {
   "schema_version": 1,
-  "generated_at": null,
+  "generated_at": "2026-12-02T07:50:59.025902Z",
   "lookback_days": 21,
-  "source_status": [],
+  "source_status": [
+    {
+      "id": "arxiv-ai",
+      "name": "arXiv · Artificial Intelligence",
+      "ok": true,
+      "items": 0
+    },
+    {
+      "id": "arxiv-cl",
+      "name": "arXiv · Computation and Language",
+      "ok": true,
+      "items": 0
+    },
+    {
+      "id": "arxiv-cy",
+      "name": "arXiv · Computers and Society",
+      "ok": true,
+      "items": 0
+    },
+    {
+      "id": "arxiv-lo",
+      "name": "arXiv · Logic in Computer Science",
+      "ok": true,
+      "items": 0
+    },
+    {
+      "id": "arxiv-histph",
+      "name": "arXiv · History and Philosophy of Physics",
+      "ok": true,
+      "items": 0
+    },
+    {
+      "id": "arxiv-quantph",
+      "name": "arXiv · Quantum Physics",
+      "ok": true,
+      "items": 0
+    }
+  ],
   "candidate_count": 0,
   "candidates": []
 }
