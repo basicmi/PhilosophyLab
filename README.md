@@ -40,3 +40,7 @@ Once an idea is explicitly accepted, the archive records an initial position sna
 
 ### V6.2 reviewed knowledge links
 Accepted Idea Observatory entries can now be connected to existing personal viewpoint graph nodes. The user selects the target node, relationship type (support, challenge, dependency, evidence, qualification, revision, or related), and a rationale. The app requires an explicit confirmation and a non-empty rationale, validates the target still exists, prevents duplicate edges, and records the reviewed relationship in both the course graph and the accepted idea's local record. No AI-generated relation is auto-accepted. The connection panel is available in the accepted-ideas view; links and their rationale are included in the JSON export.
+
+
+### V6.3 Philosophical Knowledge Explorer
+The Idea Observatory now includes a Knowledge Explorer entry point. It reads the local personal viewpoint graph (`philosophy-course-v1.viewpoints29`) and confirmed Idea Observatory records, with search and type filters. Selecting a node displays recorded incoming/outgoing relations, their rationales and review flags, associated accepted ideas, source links, and position-history entries where available. Confirmed idea-to-viewpoint edges are included in the genealogy view. The explorer is read-only and local-first: it does not infer missing relationships or mutate graph data.
