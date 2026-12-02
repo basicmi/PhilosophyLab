@@ -23,7 +23,7 @@ const rows=(title,items)=>Array.isArray(items)&&items.length?'<h4>'+esc(title)+'
 return '<section class="io-ai-analysis"><div class="io-ai-heading"><b>AI 观点拆解 · 待人工核验</b><span>'+esc(a.model||"model")+' · '+esc(a.analyzedAt||"")+'</span></div><p><b>核心主张：</b>'+esc(a.claim||"")+'</p>'+rows("论证步骤",a.argument)+rows("隐含前提",a.assumptions)+rows("证据需求",a.evidence)+rows("可能反驳",a.objections)+rows("开放问题",a.questions)+rows("适用范围与限制",a.scopeLimits)+rows("建议标签",a.tags)+'<p class="io-muted">这是模型提出的分析草案，不是来源事实或已验证结论。请对照原始材料逐项核对。</p></section>';
 }
 function parseAIJson(text){
-const t=String(text||"").trim().replace(/^\`\`\`(?:json)?\\s*/i,"").replace(/\\s*\`\`\`$/,"");
+const t=String(text||"").trim().replace(/^\`\`\`(?:json)?\s*/i,"").replace(/\s*\`\`\`$/,"");
 const start=t.indexOf("{"),end=t.lastIndexOf("}");if(start<0||end<start)throw new Error("模型未返回 JSON 对象。");
 const obj=JSON.parse(t.slice(start,end+1));
 for(const key of ["argument","assumptions","evidence","objections","questions","scopeLimits","tags"])if(obj[key]!==undefined&&!Array.isArray(obj[key]))throw new Error("字段 "+key+" 应为数组，请重试。");
