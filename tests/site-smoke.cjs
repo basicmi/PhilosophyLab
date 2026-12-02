@@ -24,6 +24,14 @@ assert.equal((ideaScript.match(/\["wolfram-0[1-8]"/g) || []).length, 8, "Wolfram
 assert.match(ideaScript, /!i\.discussion\.trim\(\)\|\|!i\.position\.trim\(\)/, "acceptance must require discussion and position");
 assert.match(ideaScript, /philosophy-idea-observatory-v1/);
 assert.ok(ideaCss.includes(".io-layout"));
+assert.match(ideaScript, /async function runAIAnalysis/);
+assert.match(ideaScript, /philosophy-course-v1/);
+assert.ok(ideaScript.includes('base+"/chat/completions"'));
+assert.match(ideaScript, /sourceExcerpt:source/);
+assert.match(ideaScript, /reviewed:false/);
+assert.match(ideaScript, /function renderAIAnalysis/);
+assert.match(ideaScript, /AI 拆解观点（生成待审草案）/);
+assert.match(ideaScript, /原始材料不会被覆盖/);
 const sandbox = { window: {} };
 vm.runInNewContext(pathScript, sandbox);
 const lessons = Array.from({length:28},()=>({title:"lesson",answer:0}));
