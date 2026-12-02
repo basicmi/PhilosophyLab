@@ -32,3 +32,7 @@ Discovery is metadata-first, not an endorsement or truth-ranking system. The sou
 
 ### V6.0.4 AI knowledge bridge
 AI decomposition can now compare a candidate with the user's existing personal viewpoint graph (`viewpoints29` in the local course state). It proposes a cautious novelty category relative only to that supplied graph, candidate links to exact existing node IDs, and counter-position/search-query suggestions. These are model-generated hypotheses, not verified literature findings or global novelty claims. No graph mutation occurs automatically: the user must click **确认并写入观点图谱** for each proposed relation. A confirmed link creates/reuses a candidate node and adds a user-approved edge to the existing node. The graph's established relation vocabulary is reused. Counter-position entries are research leads only; no source or citation is fabricated.
+
+
+### V6.1 personal position evolution journal
+Once an idea is explicitly accepted, the archive records an initial position snapshot. In the accepted-ideas view, the user can append a new version with the revised position, reason for the change, optional evidence/source reference, and confidence. Earlier snapshots remain intact; the current position is updated to the latest version. This is a user-authored history, not an AI-generated judgement. Export includes the full history.
