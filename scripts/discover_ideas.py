@@ -65,7 +65,7 @@ def collect_feed(feed, cutoff, limit):
         published = parse_date(date_raw)
         if not title or not link or (published and published < cutoff):
             continue
-        authors = tag_text(item, ["author", "dc:creator", "{http://purl.org/dc/elements/1.1/}creator"])
+        authors = tag_text(item, ["author", "{http://purl.org/dc/elements/1.1/}creator"])
         identity = hashlib.sha256(link.encode("utf-8")).hexdigest()[:20]
         collected.append({
             "id": "discovery-" + identity,
