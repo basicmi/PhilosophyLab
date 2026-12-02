@@ -44,6 +44,8 @@ assert.match(ideaScript, /sourceExcerpt:source/);
 assert.match(ideaScript, /relatedViewpoints/);
 assert.match(ideaScript, /counterPositions/);
 assert.match(ideaScript, /function linkIdeaToGraph/);
+assert.match(ideaScript, /function graphNodeLookup/);
+assert.match(ideaScript, /最多 80 条个人观点图谱节点发送至你配置的模型服务/);
 assert.match(ideaScript, /existingPersonalViewpoints:graphNodes/);
 assert.match(ideaScript, /ideaObservatoryId/);
 assert.match(ideaScript, /reviewedByUser:true/);
