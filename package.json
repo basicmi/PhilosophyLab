@@ -1,9 +1,9 @@
 {
   "name": "philosophy-lab",
-  "version": "5.6.0",
+  "version": "6.0.1",
   "private": true,
   "scripts": {
     "test": "node tests/site-smoke.cjs",
-    "check": "node --check assets/js/v55-shell.js && node --check assets/js/v56-learning-path.js"
+    "check": "node --check assets/js/v55-shell.js && node --check assets/js/v56-learning-path.js && node --check assets/js/v60-idea-observatory.js"
   }
 }
