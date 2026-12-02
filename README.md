@@ -28,3 +28,7 @@ Discovery is metadata-first, not an endorsement or truth-ranking system. The sou
 - Use the JSON export for Idea Observatory backups.
 - Data does not automatically synchronize between devices.
 - Never commit API keys, passwords, personal research notes, or exported backups.
+
+
+### V6.0.4 AI knowledge bridge
+AI decomposition can now compare a candidate with the user's existing personal viewpoint graph (`viewpoints29` in the local course state). It proposes a cautious novelty category relative only to that supplied graph, candidate links to exact existing node IDs, and counter-position/search-query suggestions. These are model-generated hypotheses, not verified literature findings or global novelty claims. No graph mutation occurs automatically: the user must click **确认并写入观点图谱** for each proposed relation. A confirmed link creates/reuses a candidate node and adds a user-approved edge to the existing node. The graph's established relation vocabulary is reused. Counter-position entries are research leads only; no source or citation is fabricated.
