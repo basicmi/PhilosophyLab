@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "lookback_days": 21,
+  "max_items_per_feed": 12,
+  "feeds": [
+    {"id":"arxiv-ai","name":"arXiv · Artificial Intelligence","url":"https://export.arxiv.org/rss/cs.AI","topic":"人工智能与智能体","kind":"paper"},
+    {"id":"arxiv-cl","name":"arXiv · Computation and Language","url":"https://export.arxiv.org/rss/cs.CL","topic":"语言、认知与计算","kind":"paper"},
+    {"id":"arxiv-cy","name":"arXiv · Computers and Society","url":"https://export.arxiv.org/rss/cs.CY","topic":"技术哲学与社会","kind":"paper"},
+    {"id":"arxiv-lo","name":"arXiv · Logic in Computer Science","url":"https://export.arxiv.org/rss/cs.LO","topic":"逻辑与形式推理","kind":"paper"},
+    {"id":"arxiv-histph","name":"arXiv · History and Philosophy of Physics","url":"https://export.arxiv.org/rss/physics.hist-ph","topic":"科学哲学与物理学","kind":"paper"},
+    {"id":"arxiv-quantph","name":"arXiv · Quantum Physics","url":"https://export.arxiv.org/rss/quant-ph","topic":"量子理论与现实本体论","kind":"paper"}
+  ]
+}
