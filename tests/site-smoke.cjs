@@ -26,7 +26,7 @@ assert.match(ideaScript, /philosophy-idea-observatory-v1/);
 assert.ok(ideaCss.includes(".io-layout"));
 assert.match(ideaScript, /async function runAIAnalysis/);
 assert.match(ideaScript, /philosophy-course-v1/);
-assert.match(ideaScript, /chat\\/completions/);
+assert.ok(ideaScript.includes('base+"/chat/completions"'));
 assert.match(ideaScript, /sourceExcerpt:source/);
 assert.match(ideaScript, /reviewed:false/);
 assert.match(ideaScript, /function renderAIAnalysis/);
