@@ -18,8 +18,10 @@ Acceptance requires both a discussion note and a current-position note. This arc
 ### V6.0.2 AI-assisted decomposition
 For inbox items with source excerpts, the user can request an AI-generated draft containing the core claim, argument steps, hidden assumptions, evidence needs, objections, open questions, scope limits, and tags. It reuses the OpenAI-compatible endpoint configured in V5.1. The API key remains in page memory and is not persisted. The original excerpt is retained; AI analysis is stored separately, marked unreviewed, and never auto-promoted.
 
-### Proactive discovery roadmap
-AI proactive discovery is not yet connected. A static GitHub Pages site cannot run scheduled background discovery by itself; a later iteration will add scheduled GitHub Actions collection. Discovered items will remain in the inbox until human review.
+### V6.0.3 scheduled discovery
+A GitHub Actions workflow runs weekly (Tuesday 08:17 UTC) and can also be started manually. It reads configurable RSS sources in `config/idea-discovery-sources.json`, currently covering arXiv AI, computation and language, computers and society, logic, history/philosophy of physics, and quantum physics. The collector stores public bibliographic metadata and a short feed-provided summary in `data/discovery-candidates.json`; it does not call an AI model or need an API key. The workflow deploys the refreshed snapshot to GitHub Pages. In Idea Observatory, use **检查新候选** and then **导入全部未读候选** to copy metadata into this browser's local inbox. Imported candidates can then be analyzed with V6.0.2. Feed failures are reported individually; if every feed fails, the collector refuses to overwrite the last successful snapshot.
+
+Discovery is metadata-first, not an endorsement or truth-ranking system. The source link must be opened and reviewed before accepting an idea. The public candidate snapshot contains no personal notes, API keys, or local review state.
 
 ## Data and privacy
 - Learning progress and ideas are stored in the current browser's local storage.
