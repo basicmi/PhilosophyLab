@@ -52,3 +52,7 @@ A local-first Socratic Research Studio lets users start from a question and init
 
 ### V6.5 Argument Mapper
 The Socratic Research Studio can analyze a user's stated position and response into premises, inference steps, conclusion, hidden assumptions, counterexamples, and weak points. Premises and conclusions are labeled explicit or inferred with a basis; inference steps expose bridge assumptions and strength. The result is an editable draft stored inside the research session and included when the user captures the discussion into the inbox. The mapper refuses to run without user-authored position/response material, avoiding invented arguments.
+
+
+### V6.6 local backup restore
+The Idea Observatory can import a previously exported JSON backup. Import validates the backup schema and record IDs, limits file size to 10 MB, and uses a merge-only policy: records with IDs already present in the browser are preserved, while missing records are appended. It never silently replaces local data. Export and restore cover the Idea Observatory inbox, accepted and archived ideas, and Socratic research sessions; they do not synchronize data across browsers or devices.
