@@ -241,7 +241,7 @@ document.querySelectorAll("[data-remove-session]").forEach(b=>b.onclick=()=>{
 const z=db(),p=z.projects.find(x=>x.id===selected.id);if(!p)return;p.sessionIds=(p.sessionIds||[]).filter(id=>id!==b.dataset.removeSession);p.updatedAt=new Date().toISOString();put(z);renderResearchWorkspace(p.id);
 });
 document.querySelectorAll("[data-open-idea]").forEach(b=>b.onclick=()=>{
-const z=db(),id=b.dataset.openIdea,filter=z.accepted.some(x=>x.id===id)?"accepted":z.rejected.some(x=>x.id===id)?"rejected":"inbox";z.active=id;put(z);render();const f=$("io-filter");if(f&&f.value!==filter){f.value=filter;f.dispatchEvent(new Event("change"));}
+const z=db(),id=b.dataset.openIdea,filter=z.accepted.some(x=>x.id===id)?"accepted":z.rejected.some(x=>x.id===id)?"rejected":"inbox";z.active=id;put(z);const currentFilter=$("io-filter");if(currentFilter)currentFilter.value=filter;render();
 });
 document.querySelectorAll("[data-open-session]").forEach(b=>b.onclick=()=>{renderSocraticStudio();loadSocraticSession(b.dataset.openSession);});
 }
