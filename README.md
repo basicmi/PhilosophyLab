@@ -44,3 +44,7 @@ Accepted Idea Observatory entries can now be connected to existing personal view
 
 ### V6.3 Philosophical Knowledge Explorer
 The Idea Observatory now includes a Knowledge Explorer entry point. It reads the local personal viewpoint graph (`philosophy-course-v1.viewpoints29`) and confirmed Idea Observatory records, with search and type filters. Selecting a node displays recorded incoming/outgoing relations, their rationales and review flags, associated accepted ideas, source links, and position-history entries where available. Confirmed idea-to-viewpoint edges are included in the genealogy view. The explorer is read-only and local-first: it does not infer missing relationships or mutate graph data.
+
+
+### V6.4 Socratic Research Studio
+A local-first Socratic Research Studio lets users start from a question and initial position, optionally call the configured V5.1 OpenAI-compatible model for clarifying questions, hidden assumptions, a steelman objection, a thought experiment, and possible tests. Outputs remain editable research drafts. Sessions are stored in the Idea Observatory local data and included in JSON export. Users can explicitly capture a reviewed discussion into the inbox; capture does not accept or promote it into the formal archive. Manual note-taking works without an AI endpoint.
