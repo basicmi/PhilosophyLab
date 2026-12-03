@@ -14,8 +14,8 @@
 - V6.0.3 (merged): configurable RSS sources and weekly GitHub Actions discovery. Metadata-only mode works without AI secrets; candidate snapshots are public, while user review notes remain local.
 - V6.0.4 (merged): compare AI-decomposed candidates with the existing personal viewpoint graph; propose graph links, bounded novelty categories, and counter-position search leads. Each graph edge requires explicit user confirmation.
 - V6.1 (merged): append-only position history for accepted ideas, including the revised position, reason for change, optional evidence/source reference, and confidence. Export preserves the complete timeline.
-- V6.2 (this PR): explicit, user-reviewed links from accepted ideas into the existing personal viewpoint graph. User chooses the target, relation, and rationale; duplicate and stale targets are rejected. Links are recorded in both stores and included in export.
-- V6.3: source/concept relationship browsing and reviewed hand-offs into Socratic discussion and debate workflows.
+- V6.2 (merged): explicit, user-reviewed links from accepted ideas into the existing personal viewpoint graph. User chooses the target, relation, and rationale; duplicate and stale targets are rejected. Links are recorded in both stores and included in export.
+- V6.3 (this PR): read-only Knowledge Explorer across existing personal viewpoint nodes and accepted ideas, with search/type filters, recorded relation genealogy, rationale/review state, source links, and available position history. It does not infer or mutate relationships.
 
 ## Acceptance criteria
 - Import never promotes an idea.
