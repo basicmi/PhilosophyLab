@@ -48,3 +48,7 @@ The Idea Observatory now includes a Knowledge Explorer entry point. It reads the
 
 ### V6.4 Socratic Research Studio
 A local-first Socratic Research Studio lets users start from a question and initial position, optionally call the configured V5.1 OpenAI-compatible model for clarifying questions, hidden assumptions, a steelman objection, a thought experiment, and possible tests. Outputs remain editable research drafts. Sessions are stored in the Idea Observatory local data and included in JSON export. Users can explicitly capture a reviewed discussion into the inbox; capture does not accept or promote it into the formal archive. Manual note-taking works without an AI endpoint.
+
+
+### V6.5 Argument Mapper
+The Socratic Research Studio can analyze a user's stated position and response into premises, inference steps, conclusion, hidden assumptions, counterexamples, and weak points. Premises and conclusions are labeled explicit or inferred with a basis; inference steps expose bridge assumptions and strength. The result is an editable draft stored inside the research session and included when the user captures the discussion into the inbox. The mapper refuses to run without user-authored position/response material, avoiding invented arguments.
