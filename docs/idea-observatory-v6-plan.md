@@ -16,7 +16,8 @@
 - V6.1 (merged): append-only position history for accepted ideas, including the revised position, reason for change, optional evidence/source reference, and confidence. Export preserves the complete timeline.
 - V6.2 (merged): explicit, user-reviewed links from accepted ideas into the existing personal viewpoint graph. User chooses the target, relation, and rationale; duplicate and stale targets are rejected. Links are recorded in both stores and included in export.
 - V6.3 (merged): read-only Knowledge Explorer across existing personal viewpoint nodes and accepted ideas, with search/type filters, recorded relation genealogy, rationale/review state, source links, and available position history. It does not infer or mutate relationships.
-- V6.4 (this PR): Socratic Research Studio. Users start from a question and initial position, optionally generate editable AI drafts for clarifying questions, assumptions, steelman objection, thought experiment, and tests. Sessions are locally stored/exported. Explicit capture sends a draft to the inbox only; no automatic acceptance or graph mutation.
+- V6.4 (merged): Socratic Research Studio. Users start from a question and initial position, optionally generate editable AI drafts for clarifying questions, assumptions, steelman objection, thought experiment, and tests. Sessions are locally stored/exported. Explicit capture sends a draft to the inbox only; no automatic acceptance or graph mutation.
+- V6.5 (this PR): Argument Mapper inside the Socratic Studio. Breaks user-authored position/response into premises, inference steps, conclusion, hidden assumptions, counterexamples, and weak points. Explicit versus inferred claims are labeled with a basis; results remain editable and are captured only through the existing user-reviewed inbox flow.
 
 ## Acceptance criteria
 - Import never promotes an idea.
