@@ -56,3 +56,7 @@ The Socratic Research Studio can analyze a user's stated position and response i
 
 ### V6.6 local backup restore
 The Idea Observatory can import a previously exported JSON backup. Import validates the backup schema and record IDs, limits file size to 10 MB, and uses a merge-only policy: records with IDs already present in the browser are preserved, while missing records are appended. It never silently replaces local data. Export and restore cover the Idea Observatory inbox, accepted and archived ideas, and Socratic research sessions; they do not synchronize data across browsers or devices.
+
+
+### V6.7 Evidence Ledger
+Each Idea Observatory inbox or accepted idea can hold a structured evidence ledger. A record captures source title, author or institution, source category, URL, page/paragraph/timestamp locator, the relationship to a claim (supports, challenges, qualifies, undercuts, or contextualizes), the specific claim, excerpt/data, and the user's notes. New entries remain unreviewed until the user explicitly marks them as checked. URL validation permits only HTTP(S), and a record must include a source title plus a locator or excerpt. Evidence entries remain local, follow the idea through acceptance, archive with it, and are included in the existing JSON export/restore. Source category is descriptive metadata, not an automated credibility score; the ledger does not claim that an item proves a conclusion.
