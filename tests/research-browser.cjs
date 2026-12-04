@@ -9,6 +9,7 @@ const {chromium}=require("playwright");
  await page.goto("http://127.0.0.1:4173/index.html");
  assert.ok(await page.evaluate(()=>!!window.PhilosophyProjectDrafts));
  assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchDomain));
+ assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchServices));
  await page.evaluate(()=>window.ideaObservatoryHome());
  await page.locator('[data-research-nav="workspace"]').click();
  await page.locator("#io-project-new-title").fill("Browser test project");
