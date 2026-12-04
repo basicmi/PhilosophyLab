@@ -179,7 +179,14 @@ assert.equal(layoutSandbox.window.testLayout("isolated",[]).points.length,0);
 const navSandbox={window:{}};
 vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testNav=researchNavigation;})();'),navSandbox);
 const nav=navSandbox.window.testNav("workspace");
-assert.equal((nav.match(/data-research-nav=/g)||[]).length,7);
+assert.equal((nav.match(/data-research-nav=/g)||[]).length,8);
 assert.ok(nav.includes('data-research-nav="workspace" aria-current="page" disabled'));
 assert.ok(shell.includes("ideaWorkspace"));
 assert.ok(shell.includes("ideaNetwork"));
+
+const gapsSandbox={window:{}};
+vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testGaps=collectResearchGaps;})();'),gapsSandbox);
+const gaps=gapsSandbox.window.testGaps({inbox:[{id:"a",title:"A",evidenceEntries:[{sourceTitle:"E",relation:"challenges",reviewed:true,evaluation:{assessedAt:"today",conflict:"mixed"}}]}],accepted:[{id:"b",evidenceEntries:[{relation:"supports",reviewed:true,evaluation:{assessedAt:"today"}}]}],rejected:[{id:"c"}],sessions:[{id:"s",assumptions:["A"],strongestObjection:"B",myResponse:" ",tests:"T"}]});
+assert.equal(gaps.map(x=>x.type).sort().join(","),"assumption,challenge,conflict,response,support,test");
+assert.ok(!gaps.some(x=>x.id==="b"||x.id==="c"));
+assert.equal(gapsSandbox.window.testGaps({}).length,0);
