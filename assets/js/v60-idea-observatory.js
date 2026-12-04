@@ -36,6 +36,7 @@ return '<section class="io-knowledge-panel"><div class="io-evolution-head"><div>
 '</section>';
 }
 const researchDomain=window.PhilosophyResearchDomain||{};
+const researchServices=window.PhilosophyResearchServices?.createResearchServices(researchDomain)||{};
 const evaluationLevels=researchDomain.evaluationLevels||{unknown:"尚未判断",strong:"较强",moderate:"中等",weak:"较弱",na:"不适用"};
 const safeEvidenceUrl=researchDomain.safeEvidenceUrl||(()=> "");
 const validateEvidenceEvaluation=researchDomain.validateEvidenceEvaluation||(()=>false);
@@ -109,7 +110,6 @@ wireResearchNavigation();
 function refresh(){const kind=$("io-gap-filter").value,filtered=rows.filter(x=>!kind||x.type===kind),box=$("io-gap-list");box.innerHTML=filtered.map((x,i)=>'<article class="io-gap-card"><span class="io-kicker">'+esc(researchGapLabels[x.type])+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.detail)+'</p><p><b>建议：</b>'+esc(x.action)+'</p><button data-gap-index="'+i+'">打开原始记录</button></article>').join("")||'<p class="io-muted">当前没有匹配的线索。这不代表研究已经完备。</p>';box.querySelectorAll("[data-gap-index]").forEach(b=>b.onclick=()=>{const x=filtered[Number(b.dataset.gapIndex)];if(!x)return;if(x.area==="session"){renderSocraticStudio();loadSocraticSession(x.id);}else{const d=db(),filter=d.accepted.some(v=>v.id===x.id)?"accepted":"inbox";d.active=x.id;put(d);render(filter);}});}
 $("io-gap-filter").onchange=refresh;refresh();
 }
-const researchServices=window.PhilosophyResearchServices?.createResearchServices(researchDomain)||{};
 const buildResearchReport=researchServices.buildResearchReport||(()=> "");
 function renderResearchReport(projectId){try{return renderResearchReportView(projectId);}finally{rememberResearchForm();}}
 function renderResearchReportView(projectId){
