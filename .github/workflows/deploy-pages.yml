@@ -41,6 +41,16 @@ jobs:
           python -m py_compile scripts/discover_ideas.py
           python -m unittest discover -s tests -p 'test_discovery*.py' -v
 
+      - name: Browser research smoke test
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --bind 127.0.0.1 &
+          server_pid=$!
+          trap 'kill $server_pid' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/index.html -o /dev/null && break; sleep 1; done
+          node tests/research-browser.cjs
+
   deploy:
     if: github.event_name != 'pull_request'
     needs: test
