@@ -64,3 +64,6 @@ Each Idea Observatory inbox or accepted idea can hold a structured evidence ledg
 
 ### V6.8 Research Workspace
 A local-first Research Workspace organizes work around a persistent research question. Users can create projects with a title, core question, scope, status, and next step; link existing Idea Observatory records and Socratic sessions; reopen linked records; and remove links without deleting source material. Projects store references by record ID rather than copying records, so edits to the original idea, evidence ledger, or session remain authoritative. Project data is included in the existing JSON export/restore. Older V6.6/V6.7 backups without a `projects` collection remain importable; project records are merged without overwriting matching IDs. Deleting a project never deletes its linked ideas, evidence, sessions, or course graph nodes.
+
+### V6.9 Evidence Evaluation
+Each evidence record supports separate manual assessments of source reliability, method quality, inference strength, conflict with other sources and counterexample effect, with a required rationale. Assessments are local, included in backups, and never automatically change a claim's confidence or source verification status. This is a manual evaluation workflow, not automated literature verification or AI scoring.
