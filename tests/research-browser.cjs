@@ -10,6 +10,7 @@ const {chromium}=require("playwright");
  assert.ok(await page.evaluate(()=>!!window.PhilosophyProjectDrafts));
  assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchDomain));
  assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchServices));
+ assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchComponents));
  await page.evaluate(()=>window.ideaObservatoryHome());
  await page.locator('[data-research-nav="workspace"]').click();
  await page.locator("#io-project-new-title").fill("Browser test project");
