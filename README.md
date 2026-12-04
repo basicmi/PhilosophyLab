@@ -88,3 +88,6 @@ Backup validation rejects duplicate idea IDs across states and malformed nested 
 
 ### V7.6 Project drafts
 Project overview edits are saved separately in browser local storage and restored on reopening. The last selected project is remembered. Drafts based on changed formal records require explicit restoration; manual save commits the formal record and clears its draft. Discard resets the editor to saved values. Drafts are browser-local, excluded from formal backup/report export, and do not cover session or evidence editors yet. Shared navigation retains the conservative unsaved warning.
+
+### V7.7 Incremental architecture extraction
+The first architecture slice extracts project draft/context persistence into `assets/js/idea-observatory-storage.js`, exposing a small frozen `window.PhilosophyProjectDrafts` API. The UI module consumes this adapter and retains a defensive fallback for load-order failures. The storage module is loaded before the research UI. Storage behavior is tested independently with a mock localStorage; this is an incremental extraction, not a full four-layer rewrite.
