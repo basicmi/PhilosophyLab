@@ -53,3 +53,5 @@
 @media(max-width:760px){.io-workspace-layout{grid-template-columns:1fr}.io-workspace-sidebar,.io-workspace-detail{padding:12px}.io-project-linked{flex-wrap:wrap}.io-project-linked>div{flex-basis:100%}.io-workspace-project-head{flex-wrap:wrap}}
 
 .io-evaluation{margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px}.io-evaluation summary{cursor:pointer;font-weight:600}.io-evaluation label{font-size:12px}.io-evaluation textarea{min-height:70px}
+
+.io-network-note{white-space:pre-wrap;overflow-wrap:anywhere}.io-network-hub{margin:20px 0 0;padding:16px;border:1px solid var(--line);border-radius:8px;text-align:center;background:#edf1eb;font-weight:700}.io-network-neighbors{display:grid;gap:8px;padding:16px 0 0;border-top:2px solid var(--line)}.io-network-edge{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px}.io-network-edge span{font-size:12px;flex:none;color:var(--muted)}.io-network-edge button{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left}
