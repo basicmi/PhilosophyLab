@@ -64,3 +64,12 @@ Each Idea Observatory inbox or accepted idea can hold a structured evidence ledg
 
 ### V6.8 Research Workspace
 A local-first Research Workspace organizes work around a persistent research question. Users can create projects with a title, core question, scope, status, and next step; link existing Idea Observatory records and Socratic sessions; reopen linked records; and remove links without deleting source material. Projects store references by record ID rather than copying records, so edits to the original idea, evidence ledger, or session remain authoritative. Project data is included in the existing JSON export/restore. Older V6.6/V6.7 backups without a `projects` collection remain importable; project records are merged without overwriting matching IDs. Deleting a project never deletes its linked ideas, evidence, sessions, or course graph nodes.
+
+### V6.9 Evidence Evaluation
+Each evidence record supports separate manual assessments of source reliability, method quality, inference strength, conflict with other sources and counterexample effect, with a required rationale. Assessments are local, included in backups, and never automatically change a claim's confidence or source verification status. This is a manual evaluation workflow, not automated literature verification or AI scoring.
+
+### V7.0 Research Knowledge Network
+The Knowledge Explorer now opens a read-only research network built from saved project memberships, session captures, argument drafts and evidence relations. Search and type filters expose nodes and clickable incoming/outgoing neighbors. Missing references are omitted; no relationships are inferred. Also normalizes edited session text before capture and fixes opening accepted/archived ideas from a workspace. The existing course graph remains a separate view.
+
+### V7.1 Interactive local graph
+Consolidates V6.9 and V7.0 into a main-targeted release. The research network displays a clickable SVG neighborhood with keyboard activation, zoom/reset and a complete directed relationship list. The diagram shows at most 12 distinct neighbors for readability; the list retains all relationships. No graph writes or inferred links. This is a focused neighborhood view, not a force-directed global graph.
