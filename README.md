@@ -97,3 +97,6 @@ Evidence evaluation validation, HTTP(S)-only source URL normalization, research-
 
 ### V7.9 Research services
 A public `PhilosophyResearchServices.createResearchServices(domain)` factory now exposes `buildResearchReport(data, projectId)`, `buildResearchNetwork(data)` and `networkLayout(id, edges, limit)`. These pure services are loaded after the domain core and before the UI. The UI delegates report and graph construction to this API; rendering remains in the UI module. Unit tests call the public service API directly, and the Chromium smoke test checks that the module is available at runtime. This remains a staged extraction, not a full application-layer rewrite.
+
+### V7.10 UI components
+The first presentation-layer extraction provides `PhilosophyResearchComponents.createResearchComponents({esc, networkLayout})`, with shared navigation and local graph SVG rendering. Page-specific event handlers remain in the application module. Component tests cover navigation state, graph accessibility and HTML escaping. CI uses the full package syntax-check command to include all extracted modules. No data migrations or layout redesign in this release.
