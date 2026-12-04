@@ -1,6 +1,6 @@
 {
   "name": "philosophy-lab",
-  "version": "7.5.0",
+  "version": "7.6.0",
   "private": true,
   "scripts": {
     "test": "node tests/site-smoke.cjs",
