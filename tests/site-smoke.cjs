@@ -91,7 +91,7 @@ assert.ok(ideaCss.includes(".io-workspace-layout"));
 assert.ok(ideaCss.includes(".io-project-linked"));
 assert.match(ideaScript, /function renderEvidenceLedger/);
 assert.match(ideaScript, /function wireEvidence/);
-assert.match(ideaScript, /function safeEvidenceUrl/);
+assert.match(domainScript, /function safeEvidenceUrl/);
 assert.match(ideaScript, /evidenceEntries/);
 assert.match(ideaScript, /reviewed:false/);
 assert.match(ideaScript, /data-evidence-review/);
@@ -171,12 +171,13 @@ assert.match(workflow, /pull_request:/);
 assert.match(workflow, /if: github[.]run_attempt == 1/, "deployment retries must reuse the original Pages artifact");
 console.log("Philosophy Lab V6.0.1 smoke tests passed.");
 
-const evaluationSandbox={window:{}};
-vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testEvaluation=validateEvidenceEvaluation;})();'),evaluationSandbox);
+const evaluationSandbox={window:{},URL};
+vm.runInNewContext(domainScript,evaluationSandbox);
+const domainApi=evaluationSandbox.window.PhilosophyResearchDomain;
 const validEvaluation={sourceReliability:"strong",methodQuality:"na",inferenceStrength:"weak",conflict:"mixed",counterEffect:"scope",rationale:"limited scope"};
-assert.equal(evaluationSandbox.window.testEvaluation(validEvaluation),true);
-assert.equal(evaluationSandbox.window.testEvaluation({...validEvaluation,rationale:" "}),false);
-assert.equal(evaluationSandbox.window.testEvaluation({...validEvaluation,inferenceStrength:"invalid"}),false);
+assert.equal(domainApi.validateEvidenceEvaluation(validEvaluation),true);
+assert.equal(domainApi.validateEvidenceEvaluation({...validEvaluation,rationale:" "}),false);
+assert.equal(domainApi.validateEvidenceEvaluation({...validEvaluation,inferenceStrength:"invalid"}),false);
 
 const networkSandbox={window:{},URL};
 vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testNetwork=buildResearchNetwork;window.testLines=researchLines;})();'),networkSandbox);
@@ -202,12 +203,13 @@ assert.ok(nav.includes('data-research-nav="workspace" aria-current="page" disabl
 assert.ok(shell.includes("ideaWorkspace"));
 assert.ok(shell.includes("ideaNetwork"));
 
-const gapsSandbox={window:{}};
-vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testGaps=collectResearchGaps;})();'),gapsSandbox);
-const gaps=gapsSandbox.window.testGaps({inbox:[{id:"a",title:"A",evidenceEntries:[{sourceTitle:"E",relation:"challenges",reviewed:true,evaluation:{assessedAt:"today",conflict:"mixed"}}]}],accepted:[{id:"b",evidenceEntries:[{relation:"supports",reviewed:true,evaluation:{assessedAt:"today"}}]}],rejected:[{id:"c"}],sessions:[{id:"s",assumptions:["A"],strongestObjection:"B",myResponse:" ",tests:"T"}]});
+const gapsSandbox={window:{},URL};
+vm.runInNewContext(domainScript,gapsSandbox);
+const gapApi=gapsSandbox.window.PhilosophyResearchDomain;
+const gaps=gapApi.collectResearchGaps({inbox:[{id:"a",title:"A",evidenceEntries:[{sourceTitle:"E",relation:"challenges",reviewed:true,evaluation:{assessedAt:"today",conflict:"mixed"}}]}],accepted:[{id:"b",evidenceEntries:[{relation:"supports",reviewed:true,evaluation:{assessedAt:"today"}}]}],rejected:[{id:"c"}],sessions:[{id:"s",assumptions:["A"],strongestObjection:"B",myResponse:" ",tests:"T"}]});
 assert.equal(gaps.map(x=>x.type).sort().join(","),"assumption,challenge,conflict,response,support,test");
 assert.ok(!gaps.some(x=>x.id==="b"||x.id==="c"));
-assert.equal(gapsSandbox.window.testGaps({}).length,0);
+assert.equal(gapApi.collectResearchGaps({}).length,0);
 
 const reportSandbox={window:{},URL};
 vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testReport=buildResearchReport;})();'),reportSandbox);
