@@ -67,3 +67,6 @@ A local-first Research Workspace organizes work around a persistent research que
 
 ### V6.9 Evidence Evaluation
 Each evidence record supports separate manual assessments of source reliability, method quality, inference strength, conflict with other sources and counterexample effect, with a required rationale. Assessments are local, included in backups, and never automatically change a claim's confidence or source verification status. This is a manual evaluation workflow, not automated literature verification or AI scoring.
+
+### V7.0 Research Knowledge Network
+The Knowledge Explorer now opens a read-only research network built from saved project memberships, session captures, argument drafts and evidence relations. Search and type filters expose nodes and clickable incoming/outgoing neighbors. Missing references are omitted; no relationships are inferred. Also normalizes edited session text before capture and fixes opening accepted/archived ideas from a workspace. The existing course graph remains a separate view.
