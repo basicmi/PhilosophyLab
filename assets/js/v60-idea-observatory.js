@@ -148,7 +148,8 @@ if(nonempty(session.tests)||nonempty(session.argumentMap?.weakPoints))add("test"
 return rows;
 }
 const researchGapLabels={support:"支持记录不足",review:"待核验或评估",conflict:"人工标记的冲突",challenge:"反方材料",assumption:"隐含假设",response:"未记录回应",test:"检验线索"};
-function renderResearchGaps(){
+function renderResearchGaps(){try{return renderResearchGapsView();}finally{rememberResearchForm();}}
+function renderResearchGapsView(){
 const main=$("main");if(!main)return;const rows=collectResearchGaps(db());
 main.innerHTML='<section class="io-page">'+researchNavigation("gaps")+'<div class="eyebrow">RESEARCH GAPS · V7.3</div><h1>研究空白与冲突线索</h1><p class="lead">从本地记录生成可复查的研究线索，不进行自动真伪判断。缺少记录不等于缺少真实证据；冲突必须由你核查。</p><div class="io-gap-summary">'+Object.entries(researchGapLabels).map(([key,label])=>'<div><b>'+rows.filter(x=>x.type===key).length+'</b><span>'+label+'</span></div>').join("")+'</div><label>筛选线索<select id="io-gap-filter"><option value="">全部类型</option>'+Object.entries(researchGapLabels).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join("")+'</select></label><div id="io-gap-list"></div></section>';
 wireResearchNavigation();
@@ -186,7 +187,8 @@ if(!seen.size)out.push("尚未关联来源。");
 out.push("","## 8. 记录完整性",field("思想条目数",ideas.length),field("研究会话数",sessions.length),field("证据记录数",evidenceCount));if(missing.length)out.push(field("未找到的关联 ID",missing));else out.push("未发现缺失的项目关联记录。");
 return out.join("\n")+"\n";
 }
-function renderResearchReport(projectId){
+function renderResearchReport(projectId){try{return renderResearchReportView(projectId);}finally{rememberResearchForm();}}
+function renderResearchReportView(projectId){
 const main=$("main");if(!main)return;const d=db(),projects=d.projects||[],selected=projects.find(p=>p.id===projectId)||projects[0];
 main.innerHTML='<section class="io-page">'+researchNavigation("report")+'<div class="eyebrow">RESEARCH REPORT · V7.4</div><h1>个人哲学研究报告</h1><p class="lead">从已保存的项目关联记录生成报告。原始记录仍是权威来源，不自动补写结论、文献或证据。</p><label>选择研究项目<select id="io-report-project">'+projects.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.title)+'</option>').join("")+'</select></label><div class="io-actions"><button id="io-report-download" class="primary" '+(selected?"":"disabled")+'>导出 Markdown</button><button id="io-report-workspace">返回研究项目</button></div><pre id="io-report-preview" class="io-report-preview" aria-label="Markdown 报告预览"></pre></section>';
 wireResearchNavigation();const picker=$("io-report-project"),preview=$("io-report-preview");if(selected)picker.value=selected.id;
@@ -202,10 +204,21 @@ function openResearchArea(key){
 const actions={observatory:init,workspace:()=>renderResearchWorkspace(),studio:renderSocraticStudio,explorer:renderKnowledgeExplorer,network:renderResearchNetwork,gaps:renderResearchGaps,report:()=>renderResearchReport(),course:()=>window.home?.(),concepts:()=>window.glossary?.()};
 if(Object.hasOwn(actions,key))actions[key]();
 }
-function wireResearchNavigation(){
-document.querySelectorAll("[data-research-nav]").forEach(b=>b.onclick=()=>openResearchArea(b.dataset.researchNav));
+function researchFormSnapshot(){
+const main=$("main");if(!main)return "";
+return JSON.stringify(Array.from(main.querySelectorAll("textarea,input:not([type=file]):not([type=search]),select:not(#io-filter):not(#io-network-kind):not(#io-explorer-kind):not(#io-gap-filter):not(#io-report-project)")).filter(el=>!el.disabled).map(el=>[el.id||el.dataset.studioField||el.dataset.mapField||el.dataset.evalField||"",el.value]));
 }
-function renderResearchNetwork(){
+function wireResearchNavigation(){
+document.querySelectorAll("[data-research-nav]").forEach(b=>b.onclick=()=>{
+if(researchFormSnapshot()!==researchNavBaseline&&!window.confirm("当前页面有可能尚未保存的编辑。确认离开？"))return;
+openResearchArea(b.dataset.researchNav);
+});
+}
+let researchNavBaseline="";
+function rememberResearchForm(){researchNavBaseline=researchFormSnapshot();}
+
+function renderResearchNetwork(){try{return renderResearchNetworkView();}finally{rememberResearchForm();}}
+function renderResearchNetworkView(){
 const main=$("main");if(!main)return;const {nodes,edges}=buildResearchNetwork(db()),byId=new Map(nodes.map(n=>[n.id,n]));let active="";
 main.innerHTML='<section class="io-page">'+researchNavigation("network")+'<div class="eyebrow">RESEARCH NETWORK · V7.2</div><h1>研究知识网络</h1><p class="lead">沿着已保存的项目、讨论、论证与证据关系探索思想。连线来自本地记录，不代表自动推断或证明。</p><div class="io-actions"><button id="io-network-back">返回知识探索器</button><button id="io-network-home">返回思想观察站</button></div><p class="io-muted">'+nodes.length+' 个节点 · '+edges.length+' 条记录关系</p><div class="io-explorer-layout"><aside class="io-explorer-sidebar"><label>搜索节点<input id="io-network-search" type="search"></label><label>节点类型<select id="io-network-kind"><option value="">全部</option>'+["项目","研究会话","思想","论证草案","证据"].map(k=>'<option>'+k+'</option>').join("")+'</select></label><div id="io-network-list" class="io-explorer-node-list"></div></aside><section id="io-network-detail" class="io-explorer-detail"></section></div></section>';
 wireResearchNavigation();$("io-network-back").onclick=renderKnowledgeExplorer;$("io-network-home").onclick=()=>render();
@@ -215,7 +228,8 @@ detailBox.innerHTML='<span class="io-kicker">'+esc(n.kind)+'</span><h2>'+esc(n.l
 function refresh(){const q=$("io-network-search").value.trim().toLowerCase(),kind=$("io-network-kind").value,found=nodes.filter(n=>(!kind||n.kind===kind)&&(!q||[n.label,n.note,n.kind].join(" ").toLowerCase().includes(q)));list.innerHTML=found.map(n=>'<button class="io-explorer-node" data-network-id="'+esc(n.id)+'"><b>'+esc(n.label)+'</b><span>'+esc(n.kind)+'</span></button>').join("")||'<p class="io-muted">暂无匹配节点。</p>';list.querySelectorAll("[data-network-id]").forEach(b=>b.onclick=()=>show(b.dataset.networkId));if(found.some(n=>n.id===active))show(active);else if(found[0])show(found[0].id);else{active="";detailBox.textContent="没有匹配的节点。";}}
 $("io-network-search").oninput=refresh;$("io-network-kind").onchange=refresh;refresh();
 }
-function renderKnowledgeExplorer(){
+function renderKnowledgeExplorer(){try{return renderKnowledgeExplorerView();}finally{rememberResearchForm();}}
+function renderKnowledgeExplorerView(){
 const main=$("main");if(!main)return;
 const d=db();let course={};try{course=JSON.parse(localStorage.getItem("philosophy-course-v1")||"{}");}catch(e){}
 const nodes=Array.isArray(course.viewpoints29)?course.viewpoints29:[],accepted=d.accepted||[];
@@ -250,7 +264,8 @@ if(selected&&filtered.some(n=>String(n.id)===String(selected)))showNode(selected
 }
 search.oninput=refreshList;kind.onchange=refreshList;refreshList();
 }
-function renderSocraticStudio(){
+function renderSocraticStudio(){try{return renderSocraticStudioView();}finally{rememberResearchForm();}}
+function renderSocraticStudioView(){
 const main=$("main");if(!main)return;const d=db(),sessions=d.sessions||[];
 main.innerHTML='<section class="io-page">'+researchNavigation("studio")+'<div class="eyebrow">SOCRATIC RESEARCH STUDIO · V6.4</div><h1>苏格拉底式研究工作室</h1><p class="lead">不是替你得出结论，而是帮助你澄清概念、暴露隐含前提、面对最强反方，并用思想实验检验观点。AI 输出是研究草案，必须由你审阅。</p><div class="io-actions"><button id="io-studio-back">返回思想观察站</button><button id="io-studio-export">导出思想档案</button></div><div class="io-studio-layout"><section class="io-studio-editor"><label>研究问题 / 待检验观点<textarea id="io-studio-question" placeholder="例如：语言报告是否足以证明一个 AI 系统具有主观体验？"></textarea></label><label>你的初始立场<textarea id="io-studio-position" placeholder="先写下你目前的判断，以及最主要的理由。"></textarea></label><label>讨论重点<select id="io-studio-mode"><option value="concept">概念澄清与定义</option><option value="premise">隐含前提与论证结构</option><option value="opposition">最强反方论证</option><option value="experiment">思想实验与边界案例</option><option value="full">完整研究流程</option></select></label><div class="io-actions"><button class="primary" id="io-studio-generate">✧ 生成追问与反方挑战</button><button id="io-studio-save">保存本次研究</button></div><p class="io-muted" id="io-studio-status" aria-live="polite">AI 功能复用 V5.1 本地 AI 导师配置；也可以不使用 AI，直接手动记录。</p></section><section class="io-studio-output" id="io-studio-output"><div class="io-empty"><b>从一个真实困惑开始</b><p>好的哲学讨论不是尽快回答，而是先弄清楚我们究竟在问什么。</p></div></section></div><section class="io-studio-history"><h2>研究记录</h2><p class="io-muted">保存在当前浏览器本地。你可以随时重新打开、修改并决定是否纳入思想收集箱。</p><div id="io-studio-sessions">'+(sessions.length?sessions.slice().reverse().map(x=>'<button class="io-studio-session" data-session="'+esc(x.id)+'"><b>'+esc(x.question)+'</b><span>'+esc(x.updatedAt?new Date(x.updatedAt).toLocaleString():"")+' · '+esc(x.mode||"")+'</span></button>').join(""):'<p class="io-muted">还没有研究记录。</p>')+'</div></section><p class="io-privacy">研究记录仅保存在本地浏览器。点击 AI 按钮时，问题、初始立场及相关上下文会发送到你配置的模型服务。</p></section>';
 wireResearchNavigation();$("io-studio-back").onclick=()=>render();$("io-studio-export").onclick=exportData;
@@ -317,7 +332,8 @@ const session={id:"soc-"+Date.now(),question,position,mode,...a,myResponse:"",cr
 }catch(e){status.textContent="生成失败："+e.message+"。检查模型 ID、接口地址、API Key 与 CORS 设置。";}
 finally{button.disabled=false;}
 }
-function loadSocraticSession(id){
+function loadSocraticSession(id){try{return loadSocraticSessionView(id);}finally{rememberResearchForm();}}
+function loadSocraticSessionView(id){
 const session=(db().sessions||[]).find(x=>x.id===id);if(!session)return;
 $("io-studio-question").value=session.question||"";$("io-studio-position").value=session.position||"";$("io-studio-mode").value=session.mode||"full";renderSocraticOutput(session);
 }
@@ -332,7 +348,8 @@ const raw=["研究问题："+session.question,"初始立场："+(session.positio
 d.inbox.unshift({id,title:"研究讨论："+session.question.slice(0,90),kind:"personal",topic:"苏格拉底式研究",source:"Philosophy Lab Socratic Research Studio",raw,claim:session.question,argument:[],questions:researchLines(session.clarifyingQuestions),counter:session.strongestObjection||"",discussion:session.myResponse||"",position:"",confidence:"",status:"inbox",createdAt:new Date().toISOString(),researchSessionId:session.id});d.active=id;put(d);
 $("io-studio-result-status").textContent="已送入思想观察站收集箱。它仍是待讨论候选，不会自动进入正式思想档案。";
 }
-function renderResearchWorkspace(selectedId){
+function renderResearchWorkspace(selectedId){try{return renderResearchWorkspaceView(selectedId);}finally{rememberResearchForm();}}
+function renderResearchWorkspaceView(selectedId){
 const main=$("main");if(!main)return;
 const d=db(),projects=d.projects||[],selected=projects.find(p=>p.id===selectedId)||null;
 const ideas=[...d.inbox,...d.accepted,...d.rejected],ideaMap=new Map(ideas.map(x=>[x.id,x]));
@@ -383,7 +400,8 @@ const z=db(),id=b.dataset.openIdea,filter=z.accepted.some(x=>x.id===id)?"accepte
 });
 document.querySelectorAll("[data-open-session]").forEach(b=>b.onclick=()=>{renderSocraticStudio();loadSocraticSession(b.dataset.openSession);});
 }
-function render(preferredFilter){const d=db(),main=$("main");if(!main)return;const filter=preferredFilter||$("io-filter")?.value||"inbox",q=($("io-search")?.value||"").toLowerCase(),items=filter==="accepted"?d.accepted:filter==="rejected"?d.rejected:d.inbox;const found=items.filter(x=>!q||[x.title,x.source,x.topic,x.claim,...(x.tags||[])].join(" ").toLowerCase().includes(q));const active=items.find(x=>x.id===d.active);main.innerHTML='<section class="io-page">'+researchNavigation("observatory")+'<div class="eyebrow">IDEA OBSERVATORY · V7.4</div><h1>思想观察站</h1><p class="lead">把新思想带进来，拆解论证，认真讨论，再由你决定是否纳入正式思想体系。</p><div class="io-stats"><div><strong>'+d.inbox.length+'</strong><span>收集箱</span></div><div><strong>'+d.accepted.length+'</strong><span>已确认思想</span></div><div><strong>'+d.rejected.length+'</strong><span>已归档</span></div></div><div class="io-actions"><button class="primary" id="io-toggle">＋ 导入新观点</button><button id="io-open-explorer">知识探索器</button><button id="io-open-studio">苏格拉底研究室</button><button id="io-open-workspace">研究工作台</button><button id="io-export">导出思想档案</button><button id="io-import">导入备份</button><input id="io-backup-file" type="file" accept="application/json,.json" hidden><button id="io-home">返回 Philosophy Lab</button></div><section id="io-add" class="io-panel" hidden><h2>人工导入</h2><p class="io-muted">导入 Talk、论文、书籍、文章或个人想法。请保留来源和原始摘录。</p><label>观点标题<input id="io-title" placeholder="例如：不可预测性是否意味着自由意志？"></label><div class="io-two"><label>来源类型<select id="io-kind"><option value="talk">Talk / 演讲</option><option value="paper">论文</option><option value="book">书籍</option><option value="article">文章</option><option value="personal">个人想法</option><option value="other">其他</option></select></label><label>主题<input id="io-topic" placeholder="例如：自由意志与决定论"></label></div><label>来源 / 作者<input id="io-source" placeholder="作者、标题或出版信息"></label><label>来源链接<input id="io-url" type="url" placeholder="https://..."></label><label>时间戳 / 页码<input id="io-time" placeholder="例如：12:30–15:10 或第 42 页"></label><label>原始摘录或核心内容<textarea id="io-raw" placeholder="粘贴原文，或记录你想讨论的观点。"></textarea></label><button class="primary" id="io-save">保存到收集箱</button><span id="io-add-status" class="io-muted" aria-live="polite"></span></section><div class="io-discovery"><div><span class="io-kicker">IDEA DISCOVERY · V6.0.3</span><h2>主动发现新思想</h2><p>每周从配置的信息源收集公开论文元数据。候选只会进入待导入列表；你选择导入后才进入本地收集箱。</p><div class="io-discovery-meta" id="io-discovery-meta">正在读取候选快照……</div></div><div class="io-discovery-controls"><button class="primary" id="io-discovery-refresh">检查新候选</button><button id="io-discovery-import">导入全部未读候选</button><span class="io-chip" id="io-discovery-count">尚未读取</span></div><div id="io-discovery-list" class="io-discovery-list"></div><p id="io-discovery-status" class="io-muted" aria-live="polite"></p></div><div class="io-layout"><section><div class="io-toolbar"><select id="io-filter"><option value="inbox">收集箱 · 待讨论</option><option value="accepted">已确认思想</option><option value="rejected">已归档</option></select><input id="io-search" type="search" placeholder="搜索标题、来源或主题"></div><div class="io-list">'+(found.map(x=>'<button class="io-card '+(x.id===d.active?"active":"")+'" data-id="'+esc(x.id)+'"><span class="io-kicker">'+esc(x.topic||"未分类")+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.source||"手动导入")+'</span><p>'+esc(x.claim||x.raw||"尚未提炼核心观点")+'</p><span class="io-status">'+(filter==="accepted"?"已确认纳入":filter==="rejected"?"已归档":"待讨论")+'</span></button>').join("")||'<p class="io-muted">这里还没有观点。可以导入一条新思想。</p>')+'</div></section><section id="io-detail" class="io-detail">'+(active?detail(active,filter!=="inbox"):'<div class="io-empty"><strong>选择一条观点开始研究</strong><p>每个观点都保留来源、论证、反例与个人讨论记录。</p></div>')+'</section></div><p class="io-privacy">数据保存在当前浏览器本地存储。请定期导出备份；清理浏览器数据可能导致记录丢失。</p></section>';
+function render(preferredFilter){try{return renderView(preferredFilter);}finally{rememberResearchForm();}}
+function renderView(preferredFilter){const d=db(),main=$("main");if(!main)return;const filter=preferredFilter||$("io-filter")?.value||"inbox",q=($("io-search")?.value||"").toLowerCase(),items=filter==="accepted"?d.accepted:filter==="rejected"?d.rejected:d.inbox;const found=items.filter(x=>!q||[x.title,x.source,x.topic,x.claim,...(x.tags||[])].join(" ").toLowerCase().includes(q));const active=items.find(x=>x.id===d.active);main.innerHTML='<section class="io-page">'+researchNavigation("observatory")+'<div class="eyebrow">IDEA OBSERVATORY · V7.5</div><h1>思想观察站</h1><p class="lead">把新思想带进来，拆解论证，认真讨论，再由你决定是否纳入正式思想体系。</p><div class="io-stats"><div><strong>'+d.inbox.length+'</strong><span>收集箱</span></div><div><strong>'+d.accepted.length+'</strong><span>已确认思想</span></div><div><strong>'+d.rejected.length+'</strong><span>已归档</span></div></div><div class="io-actions"><button class="primary" id="io-toggle">＋ 导入新观点</button><button id="io-open-explorer">知识探索器</button><button id="io-open-studio">苏格拉底研究室</button><button id="io-open-workspace">研究工作台</button><button id="io-export">导出思想档案</button><button id="io-import">导入备份</button><input id="io-backup-file" type="file" accept="application/json,.json" hidden><button id="io-home">返回 Philosophy Lab</button></div><section id="io-add" class="io-panel" hidden><h2>人工导入</h2><p class="io-muted">导入 Talk、论文、书籍、文章或个人想法。请保留来源和原始摘录。</p><label>观点标题<input id="io-title" placeholder="例如：不可预测性是否意味着自由意志？"></label><div class="io-two"><label>来源类型<select id="io-kind"><option value="talk">Talk / 演讲</option><option value="paper">论文</option><option value="book">书籍</option><option value="article">文章</option><option value="personal">个人想法</option><option value="other">其他</option></select></label><label>主题<input id="io-topic" placeholder="例如：自由意志与决定论"></label></div><label>来源 / 作者<input id="io-source" placeholder="作者、标题或出版信息"></label><label>来源链接<input id="io-url" type="url" placeholder="https://..."></label><label>时间戳 / 页码<input id="io-time" placeholder="例如：12:30–15:10 或第 42 页"></label><label>原始摘录或核心内容<textarea id="io-raw" placeholder="粘贴原文，或记录你想讨论的观点。"></textarea></label><button class="primary" id="io-save">保存到收集箱</button><span id="io-add-status" class="io-muted" aria-live="polite"></span></section><div class="io-discovery"><div><span class="io-kicker">IDEA DISCOVERY · V6.0.3</span><h2>主动发现新思想</h2><p>每周从配置的信息源收集公开论文元数据。候选只会进入待导入列表；你选择导入后才进入本地收集箱。</p><div class="io-discovery-meta" id="io-discovery-meta">正在读取候选快照……</div></div><div class="io-discovery-controls"><button class="primary" id="io-discovery-refresh">检查新候选</button><button id="io-discovery-import">导入全部未读候选</button><span class="io-chip" id="io-discovery-count">尚未读取</span></div><div id="io-discovery-list" class="io-discovery-list"></div><p id="io-discovery-status" class="io-muted" aria-live="polite"></p></div><div class="io-layout"><section><div class="io-toolbar"><select id="io-filter"><option value="inbox">收集箱 · 待讨论</option><option value="accepted">已确认思想</option><option value="rejected">已归档</option></select><input id="io-search" type="search" placeholder="搜索标题、来源或主题"></div><div class="io-list">'+(found.map(x=>'<button class="io-card '+(x.id===d.active?"active":"")+'" data-id="'+esc(x.id)+'"><span class="io-kicker">'+esc(x.topic||"未分类")+'</span><strong>'+esc(x.title)+'</strong><span>'+esc(x.source||"手动导入")+'</span><p>'+esc(x.claim||x.raw||"尚未提炼核心观点")+'</p><span class="io-status">'+(filter==="accepted"?"已确认纳入":filter==="rejected"?"已归档":"待讨论")+'</span></button>').join("")||'<p class="io-muted">这里还没有观点。可以导入一条新思想。</p>')+'</div></section><section id="io-detail" class="io-detail">'+(active?detail(active,filter!=="inbox"):'<div class="io-empty"><strong>选择一条观点开始研究</strong><p>每个观点都保留来源、论证、反例与个人讨论记录。</p></div>')+'</section></div><p class="io-privacy">数据保存在当前浏览器本地存储。请定期导出备份；清理浏览器数据可能导致记录丢失。</p></section>';
 wireResearchNavigation();$("io-toggle").onclick=()=>$("io-add").hidden=!$("io-add").hidden;$("io-open-explorer").onclick=renderKnowledgeExplorer;$("io-open-studio").onclick=renderSocraticStudio;$("io-open-workspace").onclick=()=>renderResearchWorkspace();$("io-home").onclick=()=>window.home?.();$("io-export").onclick=exportData;$("io-import").onclick=()=>$("io-backup-file").click();$("io-backup-file").onchange=()=>{const file=$("io-backup-file").files?.[0];if(file)importBackup(file);};$("io-filter").value=filter;$("io-filter").onchange=()=>{const z=db();z.active=null;put(z);render();};$("io-search").value=q;$("io-search").oninput=()=>{const val=$("io-search").value;render();$("io-search").focus();$("io-search").value=val;};$("io-save").onclick=saveNew;setupDiscovery();document.querySelectorAll(".io-card").forEach(b=>b.onclick=()=>{const z=db();z.active=b.dataset.id;put(z);render();});if(active&&filter==="inbox")wire(active);if(active&&filter==="accepted")wireAccepted(active);if(active)wireEvidence(active,active.status==="rejected");}
 let discoverySnapshot=null;
 async function loadDiscovery(){
@@ -527,12 +545,27 @@ if(!Array.isArray(payload[key]))return "备份缺少有效的 "+key+" 数据。"
 if(payload[key].some(item=>!item||typeof item!=="object"||Array.isArray(item)||typeof item.id!=="string"||!item.id.trim()))return key+" 中存在无效记录，未导入任何数据。";
 const ids=payload[key].map(item=>item.id);if(new Set(ids).size!==ids.length)return key+" 中存在重复 ID，未导入任何数据。";
 }
+const ideaIds=new Set();
+for(const key of ["inbox","accepted","rejected"])for(const item of payload[key]){
+if(ideaIds.has(item.id))return "同一思想 ID 出现在多个状态中，请先修复备份。";ideaIds.add(item.id);
+for(const field of ["argument","questions","tags"])if(item[field]!==undefined&&!Array.isArray(item[field]))return "思想记录 "+item.id+" 的 "+field+" 格式无效。";
+for(const field of ["evidenceEntries","positionHistory","graphLinks"])if(item[field]!==undefined&&(!Array.isArray(item[field])||item[field].some(v=>!v||typeof v!=="object"||Array.isArray(v))))return "思想记录 "+item.id+" 的 "+field+" 格式无效。";
+}
+for(const p of payload.projects||[])for(const field of ["ideaIds","sessionIds"])if(p[field]!==undefined&&(!Array.isArray(p[field])||p[field].some(v=>typeof v!=="string")))return "项目关联格式无效："+p.id;
 if(payload.active!==null&&payload.active!==undefined&&typeof payload.active!=="string")return "备份中的当前选中项格式不正确。";
 return "";
 }
 function mergeBackupRecords(current,incoming){
 const ids=new Set(current.map(item=>item.id));
 return current.concat(incoming.filter(item=>!ids.has(item.id)));
+}
+function mergeResearchBackup(current,payload){
+const known=new Set([...current.inbox,...current.accepted,...current.rejected].map(x=>x.id)),merged={...current};
+for(const key of ["inbox","accepted","rejected"]){merged[key]=current[key].slice();for(const item of payload[key])if(!known.has(item.id)){merged[key].push(item);known.add(item.id);}}
+merged.sessions=mergeBackupRecords(current.sessions,payload.sessions);
+merged.projects=mergeBackupRecords(current.projects,payload.projects||[]);
+merged.active=known.has(current.active)?current.active:known.has(payload.active)?payload.active:null;
+return merged;
 }
 async function importBackup(file){
 if(file.size>10*1024*1024){window.alert("备份文件超过 10 MB，已取消导入。");$("io-backup-file").value="";return;}
@@ -543,20 +576,15 @@ const current=db(),counts={inbox:payload.inbox.length,accepted:payload.accepted.
 const incomingTotal=Object.values(counts).reduce((a,b)=>a+b,0);
 if(!incomingTotal){window.alert("备份文件有效，但没有可导入的记录。");return;}
 if(!window.confirm("备份文件包含：收集箱 "+counts.inbox+" 条、已确认思想 "+counts.accepted+" 条、已归档 "+counts.rejected+" 条、研究会话 "+counts.sessions+" 条。\n\n将采用安全合并：已有同 ID 记录保持不变，只追加本地不存在的记录；不会覆盖当前数据。继续吗？"))return;
-const merged={
-inbox:mergeBackupRecords(current.inbox,payload.inbox),
-accepted:mergeBackupRecords(current.accepted,payload.accepted),
-rejected:mergeBackupRecords(current.rejected,payload.rejected),
-sessions:mergeBackupRecords(current.sessions,payload.sessions),
-projects:mergeBackupRecords(current.projects,payload.projects||[]),
-active:current.active||payload.active||null
-};
+const merged=mergeResearchBackup(current,payload);
+
+
 put(merged);
 const added=Object.fromEntries(["inbox","accepted","rejected","sessions","projects"].map(key=>[key,merged[key].length-current[key].length]));
 window.alert("备份合并完成。新增："+Object.entries(added).map(([key,n])=>key+" "+n+" 条").join("；")+"。原有记录未被覆盖。");
 render();
 }catch(error){window.alert("备份导入失败："+error.message);}
-finally{$("io-backup-file").value="";}
+finally{const input=$("io-backup-file");if(input)input.value="";}
 }
 window.ideaObservatoryHome=init;window.ideaResearchOpen=openResearchArea;window.ideaObservatoryExport=exportData;
 })();
