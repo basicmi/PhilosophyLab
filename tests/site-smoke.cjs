@@ -22,7 +22,7 @@ new vm.Script(shell, { filename: "assets/js/v55-shell.js" });
 new vm.Script(pathScript, { filename: "assets/js/v56-learning-path.js" });
 new vm.Script(storageScript, { filename: "assets/js/idea-observatory-storage.js" });
 new vm.Script(ideaScript, { filename: "assets/js/v60-idea-observatory.js" });
-assert.match(html,/idea-observatory-storage\\.js[\\s\\S]*v60-idea-observatory\\.js/);
+assert.match(html,/idea-observatory-storage\.js[\s\S]*v60-idea-observatory\.js/);
 assert.match(html, /v60-idea-observatory\.js/);
 assert.match(html, /v60-idea-observatory\.css/);
 assert.match(shell, /ideaObservatoryHome/);
