@@ -35,15 +35,10 @@ return '<section class="io-knowledge-panel"><div class="io-evolution-head"><div>
 (nodes.length?'<div class="io-knowledge-form"><label>选择已有观点<select id="io-link-target"><option value="">选择一个观点…</option>'+options+'</select></label><label>关系类型<select id="io-link-relation"><option value="supports">支持</option><option value="challenges">反驳 / 挑战</option><option value="depends">依赖前提</option><option value="evidence">提供证据</option><option value="qualifies">限定</option><option value="revises">修正</option><option value="related">相关</option></select></label><label>连接理由<textarea id="io-link-rationale" placeholder="说明两条观点之间的具体逻辑关系；避免只写‘有关’。"></textarea></label><button class="primary" id="io-save-knowledge-link">确认建立连接</button><p id="io-link-status" class="io-muted" aria-live="polite"></p></div>':'<p class="io-muted">当前没有可连接的个人观点节点。请先在 Philosophy Lab 的观点图谱中建立观点。</p>')+
 '</section>';
 }
-function safeEvidenceUrl(value){
-const url=String(value||"").trim();if(!url)return "";
-if(!/^https?:\/\//i.test(url))return "";
-try{const parsed=new URL(url);return parsed.protocol==="https:"||parsed.protocol==="http:"?parsed.href:"";}catch(e){return "";}
-}
-const evaluationLevels={unknown:"尚未判断",strong:"较强",moderate:"中等",weak:"较弱",na:"不适用"};
-function validateEvidenceEvaluation(value){
-return ["sourceReliability","methodQuality","inferenceStrength"].every(k=>Object.hasOwn(evaluationLevels,value[k]))&&["unknown","consistent","conflicting","mixed"].includes(value.conflict)&&["unknown","none","premise","scope","conclusion"].includes(value.counterEffect)&&typeof value.rationale==="string"&&!!value.rationale.trim();
-}
+const researchDomain=window.PhilosophyResearchDomain||{};
+const evaluationLevels=researchDomain.evaluationLevels||{unknown:"尚未判断",strong:"较强",moderate:"中等",weak:"较弱",na:"不适用"};
+const safeEvidenceUrl=researchDomain.safeEvidenceUrl||(()=> "");
+const validateEvidenceEvaluation=researchDomain.validateEvidenceEvaluation||(()=>false);
 function renderEvidenceEvaluation(entry,index,readOnly){
 const e=entry.evaluation||{},conflicts={unknown:"尚未判断",consistent:"暂未发现冲突",conflicting:"存在冲突",mixed:"部分一致"},effects={unknown:"尚未判断",none:"不构成反例",premise:"挑战前提",scope:"限制适用范围",conclusion:"挑战结论"};
 const options=(values,current)=>Object.entries(values).map(([key,label])=>'<option value="'+key+'" '+(key===(current||"unknown")?"selected":"")+'>'+esc(label)+'</option>').join("");
@@ -123,31 +118,8 @@ const lines=points.map(p=>'<line x1="320" y1="215" x2="'+p.x+'" y2="'+p.y+'" str
 const node=(n,x,y,center)=>'<g role="button" tabindex="0" data-network-target="'+esc(n.id)+'" aria-label="'+esc(n.label)+'" class="io-network-svg-node"><title>'+esc(n.label)+'</title><rect x="'+(x-65)+'" y="'+(y-22)+'" width="130" height="44" rx="7" fill="'+(center?"#314e60":colors[n.kind]||"#eee")+'" stroke="#9ca9a7"/><text x="'+x+'" y="'+(y-4)+'" text-anchor="middle" font-size="10" fill="'+(center?"#fff":"#52615f")+'">'+esc(n.kind)+'</text><text x="'+x+'" y="'+(y+12)+'" text-anchor="middle" font-size="12" fill="'+(center?"#fff":"#273735")+'">'+esc(short(n.label))+'</text></g>';
 return '<div class="io-graph-controls"><button type="button" data-graph-zoom="out" aria-label="缩小图谱">−</button><button type="button" data-graph-zoom="reset">重置</button><button type="button" data-graph-zoom="in" aria-label="放大图谱">＋</button></div><div class="io-graph-scroll"><svg class="io-network-svg" viewBox="0 0 640 430" width="640" height="430" aria-label="当前节点的局部关系图">'+lines+points.map(p=>node(byId.get(p.id),p.x,p.y,false)).join("")+node(byId.get(id),320,215,true)+'</svg></div><p class="io-muted">点击节点探索其邻接关系。'+(hidden?"还有 "+hidden+" 个邻居，请在下方完整关系列表中查看。":"线条表示记录关联；方向和类型见下方列表。")+'</p>';
 }
-function collectResearchGaps(d){
-const rows=[],list=x=>Array.isArray(x)?x:[],nonempty=x=>Array.isArray(x)?x.some(nonempty):typeof x==="string"?!!x.trim():!!x&&typeof x==="object"&&Object.values(x).some(nonempty);
-const add=(type,id,title,detail,action,area)=>rows.push({type,id,title,detail,action,area});
-for(const x of [...list(d.inbox),...list(d.accepted)]){
-if(!x||!x.id)continue;
-const es=list(x.evidenceEntries).filter(Boolean),title=x.title||"未命名思想";
-const support=es.filter(e=>e.relation==="supports"&&e.reviewed===true);
-if(!support.length)add("support",x.id,title,"账本尚无已人工核验的支持性记录；不代表该主张客观上没有证据。","明确具体主张，补充并核验来源。","idea");
-for(const e of es){
-if(e.reviewed!==true||!e.evaluation?.assessedAt)add("review",x.id,title,"证据「"+(e.sourceTitle||"未命名")+"」尚待"+(e.reviewed!==true?"来源核验":"人工评估")+"。","检查来源、适用范围与推理强度。","idea");
-if(e.evaluation?.conflict==="conflicting"||e.evaluation?.conflict==="mixed")add("conflict",x.id,title,"人工评估标记「"+(e.sourceTitle||"未命名")+"」存在冲突或部分一致："+(e.evaluation.rationale||"未说明理由"),"核对冲突来源是否讨论相同命题及条件。","idea");
-}
-const opposing=es.filter(e=>["challenges","undercuts"].includes(e.relation));
-if(opposing.length)add("challenge",x.id,title,"记录了 "+opposing.length+" 条反驳或削弱关系；尚不能仅凭条目判定主张错误。","检查反驳针对前提、推理还是结论，并记录回应。","idea");
-}
-for(const session of list(d.sessions)){
-if(!session||!session.id)continue;
-const title=session.question||"未命名研究会话";
-if(nonempty(session.assumptions)||nonempty(session.argumentMap?.hiddenAssumptions))add("assumption",session.id,title,"会话保存了隐含假设，当前记录没有逐项验证状态。","逐条区分定义、经验假设与逻辑前提。","session");
-if(nonempty(session.strongestObjection)&&!nonempty(session.myResponse))add("response",session.id,title,"存在反方论证，但未记录个人回应。","先重述最强反方，再记录自己的回应。","session");
-if(nonempty(session.tests)||nonempty(session.argumentMap?.weakPoints))add("test",session.id,title,"会话记录了检验判准或薄弱环节；尚无逐项完成状态。","选择可检验的问题，明确什么结果会改变立场。","session");
-}
-return rows;
-}
-const researchGapLabels={support:"支持记录不足",review:"待核验或评估",conflict:"人工标记的冲突",challenge:"反方材料",assumption:"隐含假设",response:"未记录回应",test:"检验线索"};
+const collectResearchGaps=researchDomain.collectResearchGaps||(()=>[]);
+const researchGapLabels=researchDomain.researchGapLabels||{};
 function renderResearchGaps(){try{return renderResearchGapsView();}finally{rememberResearchForm();}}
 function renderResearchGapsView(){
 const main=$("main");if(!main)return;const rows=collectResearchGaps(db());
