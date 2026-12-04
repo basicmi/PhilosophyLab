@@ -76,3 +76,6 @@ Consolidates V6.9 and V7.0 into a main-targeted release. The research network di
 
 ### V7.2 Unified research navigation
 Adds a shared navigation bar across the five Idea Observatory research views and direct home entry points for projects, Socratic sessions, knowledge exploration and the research network. Course and glossary shortcuts reuse existing functions. Existing legacy research tools and local storage remain unchanged. Navigation does not automatically save unsaved edits.
+
+### V7.3 Research gaps
+A read-only diagnostic view lists missing reviewed supporting records, pending evidence checks, user-recorded conflicts, counterarguments, assumptions and test leads. It links back to original ideas or sessions and excludes archived ideas. Findings are deterministic leads based on saved data, not proof of contradiction or absence of external evidence; no AI or new network requests.
