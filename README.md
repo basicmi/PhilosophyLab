@@ -91,3 +91,6 @@ Project overview edits are saved separately in browser local storage and restore
 
 ### V7.7 Incremental architecture extraction
 The first architecture slice extracts project draft/context persistence into `assets/js/idea-observatory-storage.js`, exposing a small frozen `window.PhilosophyProjectDrafts` API. The UI module consumes this adapter and retains a defensive fallback for load-order failures. The storage module is loaded before the research UI. Storage behavior is tested independently with a mock localStorage; this is an incremental extraction, not a full four-layer rewrite.
+
+### V7.8 Research domain core
+Evidence evaluation validation, HTTP(S)-only source URL normalization, research-gap collection and gap labels now live in `assets/js/idea-observatory-domain.js`. The module exposes a frozen `window.PhilosophyResearchDomain` API and loads after persistence but before the UI. Unit tests cover malformed evaluations, unsafe URL schemes, supported URLs and representative gap detection. This is a second incremental extraction; the main UI module still owns rendering and application orchestration.
