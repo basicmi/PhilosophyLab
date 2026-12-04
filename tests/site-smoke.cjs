@@ -152,3 +152,26 @@ assert.match(workflow, /node tests\/site-smoke\.cjs/);
 assert.match(workflow, /pull_request:/);
 assert.match(workflow, /if: github[.]run_attempt == 1/, "deployment retries must reuse the original Pages artifact");
 console.log("Philosophy Lab V6.0.1 smoke tests passed.");
+
+const evaluationSandbox={window:{}};
+vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testEvaluation=validateEvidenceEvaluation;})();'),evaluationSandbox);
+const validEvaluation={sourceReliability:"strong",methodQuality:"na",inferenceStrength:"weak",conflict:"mixed",counterEffect:"scope",rationale:"limited scope"};
+assert.equal(evaluationSandbox.window.testEvaluation(validEvaluation),true);
+assert.equal(evaluationSandbox.window.testEvaluation({...validEvaluation,rationale:" "}),false);
+assert.equal(evaluationSandbox.window.testEvaluation({...validEvaluation,inferenceStrength:"invalid"}),false);
+
+const networkSandbox={window:{},URL};
+vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testNetwork=buildResearchNetwork;window.testLines=researchLines;})();'),networkSandbox);
+const net=networkSandbox.window.testNetwork({projects:[{id:"p",title:"P",ideaIds:["i","missing"],sessionIds:["s"]}],sessions:[{id:"s",question:"Q",argumentMap:{premises:["P1"]}}],inbox:[{id:"i",title:"I",researchSessionId:"s",evidenceEntries:[{id:"e",sourceTitle:"E",relation:"challenges",url:"javascript:alert(1)"}]}]});
+assert.equal(net.nodes.length,5);
+assert.equal(net.edges.length,5);
+assert.equal(net.nodes.find(n=>n.kind==="证据").url,"");
+assert.equal(networkSandbox.window.testLines("a\nb").join(","),"a,b");
+
+const layoutSandbox={window:{},URL};
+vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testLayout=networkLayout;})();'),layoutSandbox);
+const layout=layoutSandbox.window.testLayout("a",[{from:"a",to:"b"},{from:"b",to:"a"},{from:"c",to:"a"},{from:"a",to:"a"}],1);
+assert.equal(layout.points.length,1);
+assert.equal(layout.hidden,1);
+assert.equal(layout.points[0].id,"b");
+assert.equal(layoutSandbox.window.testLayout("isolated",[]).points.length,0);
