@@ -218,3 +218,14 @@ assert.equal(mergedBackup.inbox.length,1);
 assert.equal(mergedBackup.inbox[0].id,"b");
 assert.equal(mergedBackup.accepted[0].title,"local");
 assert.equal(mergedBackup.active,null);
+
+const draftStorage=new Map();
+const draftSandbox={window:{},localStorage:{getItem:k=>draftStorage.get(k)||null,setItem:(k,v)=>draftStorage.set(k,v),removeItem:k=>draftStorage.delete(k)}};
+vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testDraft={writeProjectDraft,readProjectDrafts,projectDraftState,projectSavedValues,saveProjectContext,readProjectContext};})();'),draftSandbox);
+const drafts=draftSandbox.window.testDraft,base=drafts.projectSavedValues({title:"A",question:"Q"});
+assert.equal(drafts.projectDraftState(base,{...base,scope:"B"}),true);
+assert.equal(drafts.writeProjectDraft("p",{base,values:{...base,scope:"B"}}),true);
+assert.equal(drafts.readProjectDrafts().p.values.scope,"B");
+assert.equal(drafts.writeProjectDraft("p",null),true);
+assert.equal(drafts.readProjectDrafts().p,undefined);
+drafts.saveProjectContext("p");assert.equal(drafts.readProjectContext(),"p");
