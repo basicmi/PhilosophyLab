@@ -348,14 +348,10 @@ const raw=["研究问题："+session.question,"初始立场："+(session.positio
 d.inbox.unshift({id,title:"研究讨论："+session.question.slice(0,90),kind:"personal",topic:"苏格拉底式研究",source:"Philosophy Lab Socratic Research Studio",raw,claim:session.question,argument:[],questions:researchLines(session.clarifyingQuestions),counter:session.strongestObjection||"",discussion:session.myResponse||"",position:"",confidence:"",status:"inbox",createdAt:new Date().toISOString(),researchSessionId:session.id});d.active=id;put(d);
 $("io-studio-result-status").textContent="已送入思想观察站收集箱。它仍是待讨论候选，不会自动进入正式思想档案。";
 }
-const PROJECT_DRAFT_KEY=KEY+"-project-drafts",PROJECT_CONTEXT_KEY=KEY+"-project-context";
 const projectDraftFields={title:"io-project-title",question:"io-project-question",scope:"io-project-scope",status:"io-project-status",nextStep:"io-project-next"};
 function projectSavedValues(p){return Object.fromEntries(Object.keys(projectDraftFields).map(k=>[k,String(p[k]??(k==="status"?"active":""))]));}
-function readProjectDrafts(){try{const v=JSON.parse(localStorage.getItem(PROJECT_DRAFT_KEY)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch(e){return {};}}
-function writeProjectDraft(id,value){try{const drafts=readProjectDrafts();if(value)Object.defineProperty(drafts,id,{value,enumerable:true,configurable:true,writable:true});else delete drafts[id];localStorage.setItem(PROJECT_DRAFT_KEY,JSON.stringify(drafts));return true;}catch(e){return false;}}
-function projectDraftState(saved,current){return Object.keys(projectDraftFields).some(k=>saved[k]!==current[k]);}
-function readProjectContext(){try{return localStorage.getItem(PROJECT_CONTEXT_KEY)||"";}catch(e){return "";}}
-function saveProjectContext(id){try{if(id)localStorage.setItem(PROJECT_CONTEXT_KEY,id);else localStorage.removeItem(PROJECT_CONTEXT_KEY);}catch(e){}}
+const projectStorage=window.PhilosophyProjectDrafts||{readProjectDrafts:()=>({}),writeProjectDraft:()=>false,projectDraftState:(a,b)=>Object.keys(a||{}).some(k=>a[k]!==b?.[k]),readProjectContext:()=>"",saveProjectContext:()=>false};
+const {readProjectDrafts,writeProjectDraft,projectDraftState,readProjectContext,saveProjectContext}=projectStorage;
 function wireProjectDraft(project){
 const fields=Object.fromEntries(Object.entries(projectDraftFields).map(([k,id])=>[k,$(id)])),saved=projectSavedValues(project),status=$("io-project-draft-status"),discard=$("io-project-draft-discard");
 const values=()=>Object.fromEntries(Object.entries(fields).map(([k,el])=>[k,el.value]));
