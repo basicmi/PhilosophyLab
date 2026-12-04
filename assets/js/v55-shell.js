@@ -13,7 +13,7 @@
     { id:"research", icon:"⌕", title:"研究工作台", desc:"将问题、文献、证据和论证组织成可持续推进的研究项目。", tools:[
       ["综合研究档案","researchHub43","汇总研究项目与材料"],["研究工作台","researchStudio","组织研究问题"],["研究项目","researchProject30","管理研究项目"],["研究资料库","sourceLibrary","管理来源与证据"],["论文精读器","paperReader29","逐段分析论文"],["经典原文研读","classic25","分析经典文本"],["原文精读分析","closeReading","重建作者论证"],["综合写作","synthesisStudio","形成研究文章"]
     ]},
-    { id:"observatory", icon:"✧", title:"思想观察站", desc:"导入新思想、审查论证、记录讨论，并由你决定是否纳入个人思想档案。", tools:[["思想收集箱","ideaObservatory","管理新观点与待讨论材料"],["Wolfram Talk 试点","ideaObservatory","研究计算宇宙与自由意志"]] },
+    { id:"observatory", icon:"✧", title:"思想观察站", desc:"导入新思想、审查论证、记录讨论，并由你决定是否纳入个人思想档案。", tools:[["思想收集箱","ideaObservatory","管理新观点与待讨论材料"],["研究项目（新版）","ideaWorkspace","组织长期研究问题"],["苏格拉底研究室","ideaStudio","开展结构化研究讨论"],["知识探索器","ideaExplorer","探索个人观点关系"],["研究知识网络","ideaNetwork","浏览项目、论证与证据图谱"],["Wolfram Talk 试点","ideaObservatory","研究计算宇宙与自由意志"]] },
     { id:"dialogue", icon:"↔", title:"对话与思想实验", desc:"通过反方观点、交叉质询和思想实验检验自己的直觉。", tools:[
       ["哲学辩论模拟","debateArena53","多立场辩论"],["苏格拉底辩论室","debateRoom","提出问题与回应"],["辩论工作室","debateStudio42","结构化思想交锋"],["苏格拉底式导师","socraticTutor","通过追问检验观点"],["交互式思想实验","thoughtLab","调整条件观察直觉变化"],["思想实验室","thoughtExperiments41","探索经典思想实验"],["哲学实验室","experimentStudio","运行专题实验"],["论证推演台","argumentSimulator","改变前提观察推论"]
     ]},
@@ -22,6 +22,10 @@
     ]}
   ];
   const actions = {
+    ideaWorkspace:function(){window.ideaResearchOpen?.("workspace");},
+    ideaStudio:function(){window.ideaResearchOpen?.("studio");},
+    ideaExplorer:function(){window.ideaResearchOpen?.("explorer");},
+    ideaNetwork:function(){window.ideaResearchOpen?.("network");},
     ideaObservatory:function(){if(typeof window.ideaObservatoryHome==="function")window.ideaObservatoryHome();},
     showBase:function(){if(typeof window.show==="function")window.show(0);},
     advancedHome:function(){window.advancedHome();},learningDashboard:function(){window.learningDashboard();},

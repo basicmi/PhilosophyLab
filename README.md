@@ -73,3 +73,6 @@ The Knowledge Explorer now opens a read-only research network built from saved p
 
 ### V7.1 Interactive local graph
 Consolidates V6.9 and V7.0 into a main-targeted release. The research network displays a clickable SVG neighborhood with keyboard activation, zoom/reset and a complete directed relationship list. The diagram shows at most 12 distinct neighbors for readability; the list retains all relationships. No graph writes or inferred links. This is a focused neighborhood view, not a force-directed global graph.
+
+### V7.2 Unified research navigation
+Adds a shared navigation bar across the five Idea Observatory research views and direct home entry points for projects, Socratic sessions, knowledge exploration and the research network. Course and glossary shortcuts reuse existing functions. Existing legacy research tools and local storage remain unchanged. Navigation does not automatically save unsaved edits.
