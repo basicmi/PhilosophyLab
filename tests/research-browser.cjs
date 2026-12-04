@@ -7,6 +7,7 @@ const {chromium}=require("playwright");
  const page=await browser.newPage({acceptDownloads:true});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("http://127.0.0.1:4173/index.html");
+ assert.ok(await page.evaluate(()=>!!window.PhilosophyProjectDrafts));
  await page.evaluate(()=>window.ideaObservatoryHome());
  await page.locator('[data-research-nav="workspace"]').click();
  await page.locator("#io-project-new-title").fill("Browser test project");
