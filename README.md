@@ -94,3 +94,6 @@ The first architecture slice extracts project draft/context persistence into `as
 
 ### V7.8 Research domain core
 Evidence evaluation validation, HTTP(S)-only source URL normalization, research-gap collection and gap labels now live in `assets/js/idea-observatory-domain.js`. The module exposes a frozen `window.PhilosophyResearchDomain` API and loads after persistence but before the UI. Unit tests cover malformed evaluations, unsafe URL schemes, supported URLs and representative gap detection. This is a second incremental extraction; the main UI module still owns rendering and application orchestration.
+
+### V7.9 Research services
+A public `PhilosophyResearchServices.createResearchServices(domain)` factory now exposes `buildResearchReport(data, projectId)`, `buildResearchNetwork(data)` and `networkLayout(id, edges, limit)`. These pure services are loaded after the domain core and before the UI. The UI delegates report and graph construction to this API; rendering remains in the UI module. Unit tests call the public service API directly, and the Chromium smoke test checks that the module is available at runtime. This remains a staged extraction, not a full application-layer rewrite.
