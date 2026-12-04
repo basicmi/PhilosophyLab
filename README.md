@@ -85,3 +85,6 @@ Generate a project-scoped report from saved linked ideas, sessions, argument dra
 
 ### V7.5 Stability
 Backup validation rejects duplicate idea IDs across states and malformed nested collections. Merge preserves local records regardless of state. Shared research navigation warns when editable form values differ from their initial snapshot; this conservative warning may also appear after some saves and does not cover every legacy navigation path. Browser smoke tests exercise core navigation and local project/report flow.
+
+### V7.6 Project drafts
+Project overview edits are saved separately in browser local storage and restored on reopening. The last selected project is remembered. Drafts based on changed formal records require explicit restoration; manual save commits the formal record and clears its draft. Discard resets the editor to saved values. Drafts are browser-local, excluded from formal backup/report export, and do not cover session or evidence editors yet. Shared navigation retains the conservative unsaved warning.
