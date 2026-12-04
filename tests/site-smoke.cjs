@@ -197,6 +197,13 @@ assert.equal(layout.hidden,1);
 assert.equal(layout.points[0].id,"b");
 assert.equal(services.networkLayout("isolated",[]).points.length,0);
 
+// Execute the actual production scripts together, not only syntax checks.
+const integrationSandbox={window:{},URL,localStorage:{getItem:()=>null,setItem:()=>{},removeItem:()=>{}}};
+integrationSandbox.window.localStorage=integrationSandbox.localStorage;
+for(const script of [storageScript,domainScript,servicesScript,ideaScript])vm.runInNewContext(script,integrationSandbox);
+assert.equal(typeof integrationSandbox.window.ideaResearchOpen,"function");
+assert.equal(typeof integrationSandbox.window.ideaObservatoryHome,"function");
+
 const navSandbox={window:{}};
 vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testNav=researchNavigation;})();'),navSandbox);
 const nav=navSandbox.window.testNav("workspace");
