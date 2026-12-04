@@ -29,6 +29,10 @@ const {chromium}=require("playwright");
  await page.reload();
  await page.evaluate(()=>window.ideaResearchOpen("workspace"));
  await page.locator("[data-project]").first().click();
+ assert.equal(await page.locator("#io-project-scope").inputValue(),"Unsaved scope");
+ assert.match(await page.locator("#io-project-draft-status").textContent(),/已恢复/);
+ page.once("dialog",d=>d.accept());
+ await page.locator("#io-project-draft-discard").click();
  assert.equal(await page.locator("#io-project-scope").inputValue(),"Saved scope");
  assert.deepEqual(errors,[]);
  }finally{await browser.close();}
