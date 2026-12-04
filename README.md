@@ -82,3 +82,6 @@ A read-only diagnostic view lists missing reviewed supporting records, pending e
 
 ### V7.4 Personal research reports
 Generate a project-scoped report from saved linked ideas, sessions, argument drafts, evidence assessments, position histories and deterministic gap leads. Includes record IDs, existing source index and missing-link warnings. The browser provides a plain-text Markdown preview and download; no AI synthesis, external retrieval, or automatic citation completion. Reports reflect saved state and do not mutate it.
+
+### V7.5 Stability
+Backup validation rejects duplicate idea IDs across states and malformed nested collections. Merge preserves local records regardless of state. Shared research navigation warns when editable form values differ from their initial snapshot; this conservative warning may also appear after some saves and does not cover every legacy navigation path. Browser smoke tests exercise core navigation and local project/report flow.
