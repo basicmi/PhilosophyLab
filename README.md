@@ -79,3 +79,6 @@ Adds a shared navigation bar across the five Idea Observatory research views and
 
 ### V7.3 Research gaps
 A read-only diagnostic view lists missing reviewed supporting records, pending evidence checks, user-recorded conflicts, counterarguments, assumptions and test leads. It links back to original ideas or sessions and excludes archived ideas. Findings are deterministic leads based on saved data, not proof of contradiction or absence of external evidence; no AI or new network requests.
+
+### V7.4 Personal research reports
+Generate a project-scoped report from saved linked ideas, sessions, argument drafts, evidence assessments, position histories and deterministic gap leads. Includes record IDs, existing source index and missing-link warnings. The browser provides a plain-text Markdown preview and download; no AI synthesis, external retrieval, or automatic citation completion. Reports reflect saved state and do not mutate it.

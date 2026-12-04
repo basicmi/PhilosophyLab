@@ -179,7 +179,7 @@ assert.equal(layoutSandbox.window.testLayout("isolated",[]).points.length,0);
 const navSandbox={window:{}};
 vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testNav=researchNavigation;})();'),navSandbox);
 const nav=navSandbox.window.testNav("workspace");
-assert.equal((nav.match(/data-research-nav=/g)||[]).length,8);
+assert.equal((nav.match(/data-research-nav=/g)||[]).length,9);
 assert.ok(nav.includes('data-research-nav="workspace" aria-current="page" disabled'));
 assert.ok(shell.includes("ideaWorkspace"));
 assert.ok(shell.includes("ideaNetwork"));
@@ -190,3 +190,18 @@ const gaps=gapsSandbox.window.testGaps({inbox:[{id:"a",title:"A",evidenceEntries
 assert.equal(gaps.map(x=>x.type).sort().join(","),"assumption,challenge,conflict,response,support,test");
 assert.ok(!gaps.some(x=>x.id==="b"||x.id==="c"));
 assert.equal(gapsSandbox.window.testGaps({}).length,0);
+
+const reportSandbox={window:{},URL};
+vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testReport=buildResearchReport;})();'),reportSandbox);
+const reportData={projects:[{id:"p",title:"<Research>",ideaIds:["i","i","missing"],sessionIds:["s"]}],inbox:[{id:"i",title:"Idea",claim:"Claim",evidenceEntries:[{id:"e",sourceTitle:"Source",url:"javascript:alert(1)",reviewed:false}]}],accepted:[{id:"unrelated",title:"UNRELATED_SECRET"}],sessions:[{id:"s",question:"Question",argumentMap:{premises:["Premise"]}}]};
+const beforeReport=JSON.stringify(reportData);
+const report=reportSandbox.window.testReport(reportData,"p");
+assert.ok(report.includes("# &lt;Research&gt;"));
+assert.ok(report.includes("Premise"));
+assert.ok(report.includes("待核验"));
+assert.ok(report.includes("missing"));
+assert.ok(!report.includes("javascript:"));
+assert.ok(!report.includes("UNRELATED_SECRET"));
+assert.equal((report.match(/### Idea/g)||[]).length,2);
+assert.equal(JSON.stringify(reportData),beforeReport);
+assert.equal(reportSandbox.window.testReport(reportData,"absent"),"");
