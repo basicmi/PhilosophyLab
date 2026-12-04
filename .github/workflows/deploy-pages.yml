@@ -34,9 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Syntax and smoke tests
         run: |
-          node --check assets/js/v55-shell.js
-          node --check assets/js/v56-learning-path.js
-          node --check assets/js/v60-idea-observatory.js
+          npm run check
           node tests/site-smoke.cjs
           python -m py_compile scripts/discover_ideas.py
           python -m unittest discover -s tests -p 'test_discovery*.py' -v
