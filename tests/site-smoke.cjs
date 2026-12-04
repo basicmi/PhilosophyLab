@@ -175,3 +175,11 @@ assert.equal(layout.points.length,1);
 assert.equal(layout.hidden,1);
 assert.equal(layout.points[0].id,"b");
 assert.equal(layoutSandbox.window.testLayout("isolated",[]).points.length,0);
+
+const navSandbox={window:{}};
+vm.runInNewContext(ideaScript.replace(/\}\)\(\);\s*$/, 'window.testNav=researchNavigation;})();'),navSandbox);
+const nav=navSandbox.window.testNav("workspace");
+assert.equal((nav.match(/data-research-nav=/g)||[]).length,7);
+assert.ok(nav.includes('data-research-nav="workspace" aria-current="page" disabled'));
+assert.ok(shell.includes("ideaWorkspace"));
+assert.ok(shell.includes("ideaNetwork"));
