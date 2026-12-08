@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T07:50:59.025902Z",
+  "generated_at": "2026-12-08T20:30:36.769480Z",
   "lookback_days": 21,
   "source_status": [
     {
@@ -13,33 +13,190 @@
       "id": "arxiv-cl",
       "name": "arXiv · Computation and Language",
       "ok": true,
-      "items": 0
+      "items": 12
     },
     {
       "id": "arxiv-cy",
       "name": "arXiv · Computers and Society",
-      "ok": true,
-      "items": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "id": "arxiv-lo",
       "name": "arXiv · Logic in Computer Science",
-      "ok": true,
-      "items": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "id": "arxiv-histph",
       "name": "arXiv · History and Philosophy of Physics",
-      "ok": true,
-      "items": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "id": "arxiv-quantph",
       "name": "arXiv · Quantum Physics",
-      "ok": true,
-      "items": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
     }
   ],
-  "candidate_count": 0,
-  "candidates": []
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "id": "discovery-26cec31776da4a0e7827",
+      "title": "DECAL: A Consistency and Decomposition Theory for Aspect-Level Alignment Evaluation of Multi-Modal Image Generation",
+      "url": "https://arxiv.org/abs/2612.07999",
+      "summary": "arXiv:2612.07999v1 Announce Type: new Abstract: Multi-modal image generation models are increasingly evaluated by vision-language model (VLM) judges that score the alignment between a generated image and its conditioning prompt. While recent benchmarks report strong human correlation for such judges, the theoretical status of these estimators has remained opaque: no formal consistency guarantee exists, the empirical advantage of aspect-level decomposition over holistic scoring lacks an explanation, and the stability of generator rankings under judge perturbation is unknown. We propose DECAL, a decomposition-aware consistency theory for aspect-level alignment evaluation. We model the alignment score as a latent functional and the VLM judge as a bounded-bias estimator, then prove a finite-sample concentration inequality with an explicit consistency rate, a variance-reduction theorem showin",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Elira Dervishi, Luan Vejsiu, Ingrid Petrova",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921100Z"
+    },
+    {
+      "id": "discovery-3019eb4ed6c9b81cc355",
+      "title": "Semantic Relatedness measurement from Wikipedia & WordNet using modified Normalized Google Distance",
+      "url": "https://arxiv.org/abs/2612.08000",
+      "summary": "arXiv:2612.08000v1 Announce Type: new Abstract: Many applications in natural language processing require semantic relatedness between words to be quantified. Existing WordNet based approaches fail in case of non-dictionary words, jargons or some proper nouns. Meaning of terms evolve over years which have not been reflected in WordNet. However, WordNet cannot be ignored as it considers the semantics of the language along with its contextual meaning. Hence, we propose a method which uses data from Wikipedia and WordNet's Brown corpus to calculate semantic relatedness using modified form of Normalized Google Distance (NGD). NGD incorporates word sense derived from WordNet and occurrence over the data from Wikipedia. Through experiments we performed on a set of selected word pairs, we found that the proposed method calculates relatedness that significantly correlates human intuition.",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Saket Karve, Vasisht Shende, Swaroop Hople",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921199Z"
+    },
+    {
+      "id": "discovery-e7b3bc9079e55cdde494",
+      "title": "Learning Set-Valued Generation for Language Models through Structured Deliberation and Attribution",
+      "url": "https://arxiv.org/abs/2612.08167",
+      "summary": "arXiv:2612.08167v1 Announce Type: new Abstract: Reinforcement learning with verifiable rewards (RLVR) improves the reasoning capabilities of large language models through outcome-based supervision and has achieved substantial success on tasks with a single verifiable answer. However, some real-world reasoning tasks call for set-valued generation, which requires a language model to produce a collection whose contents and size depend on the input. Evaluation must account for both element correctness and collective properties such as coverage, redundancy, or diversity. In such settings, standard group relative policy optimization (GRPO), which assigns a homogeneous advantage to the entire reasoning trajectory, fails to distinguish the heterogeneous contributions of individual components. To address this limitation, we introduce \\textbf{S}tructured \\textbf{O}ptimization via \\textbf{D}elibera",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Lijinghua Zhang, Wenbo Zhang, Hengrui Cai",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921293Z"
+    },
+    {
+      "id": "discovery-68c1c87730e7f8ec3820",
+      "title": "What Do Language Models and Web Agents Reconstruct About Health and Living Conditions? Temporal Provenance and Multimodal Mapping in Africa",
+      "url": "https://arxiv.org/abs/2612.08248",
+      "summary": "arXiv:2612.08248v1 Announce Type: new Abstract: Because household surveys cover Africa sparsely, researchers have started using satellites, language models, and web agents to estimate local health and living conditions. Yet a model can perform well on held-out locations without measuring local conditions: it might extrapolate from regional geography, fetch web pages published after the survey, or recite memorized training data. To separate these possibilities across 68,603 wealth clusters and 44,137 malaria raster cell-years, we develop a benchmark comparing five predictor families: direct language models (with and without reasoning), live web agents, web agents restricted to evidence archived by the end of the target year, a probabilistic forecasting system, and Earth observation models. Even without web search, reasoning models leak post-target information, mentioning later dates, surv",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Satiyabooshan Murugaboopathy, Connor T. Jerzak, Adel Daoud",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921394Z"
+    },
+    {
+      "id": "discovery-3100b9f8767bb523fbbf",
+      "title": "Corpora Generation for Urdu Grammatical Error Correction",
+      "url": "https://arxiv.org/abs/2612.08272",
+      "summary": "arXiv:2612.08272v1 Announce Type: new Abstract: Grammatical Error Correction (GEC) for Urdu remains an under-researched area due to the lack of annotated datasets. This paper addresses the challenge of generating a robust corpus for fine-tuning deep learning models aimed at Urdu GEC. We propose a method for synthesizing a large dataset by collecting errors from the Urdu WikiEdits history, learning from them, and inserting similar errors in grammatically correct sentences to generate incorrect sentences with grammatical errors, hence creating a pair of grammatically correct and incorrect sentences. We introduce UrduGEC-Synthetic, a synthetically generated dataset produced through this pipeline (https://huggingface.co/datasets/Kagura-Ahad-123/UrduGEC-Synthetic). Furthermore, we introduce UrduGEC-Gold, a Gold Dataset by extracting errors from exam copies of students (https://huggingface.co/",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Syed Ahad, Burhanuddin Ezzi, Arsalan Hussain, Sandesh Kumar, Abdul Samad",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921467Z"
+    },
+    {
+      "id": "discovery-f54d9df25f565c8c0b50",
+      "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+      "url": "https://arxiv.org/abs/2612.08318",
+      "summary": "arXiv:2612.08318v1 Announce Type: new Abstract: Skill optimizers use run feedback to refine the instructions and scripts a coding agent loads before a task. Agentic search over edits is expected to outperform a single rewrite. Yet whether this search helps remains unclear, since evaluations start from a reasonable initial skill that hides the edit's contribution. We compare three agentic optimizers (unguided, teacher-guided OPSD, and learned edit selection) with two simple rewriters and an agent with no skill, all using GPT-5.5. In 375 runs on four SkillsBench tasks, three with held-out items, optimizers start from an empty skill or one with an inserted wrong rule or instruction. The simple rewriters' skills pass 93% and 83% of held-out tests, while each agentic optimizer passes 53% and removes the wrong rule in at most 50% of affected runs (vs. 95% for rewriters). With no skill, the age",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Akhil Kasturi, Sahil Sen, Elias Lumer, Vamse Kumar Subbiah",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921548Z"
+    },
+    {
+      "id": "discovery-c05854bf7d19d64be19e",
+      "title": "prompt2adapter: From a Task Description to a System 1.5 Adapter",
+      "url": "https://arxiv.org/abs/2612.08325",
+      "summary": "arXiv:2612.08325v1 Announce Type: new Abstract: We present prompt2adapter, a system that turns a task's description and a handful of labeled examples into a LoRA and an activated LoRA on the model an LLM application already serves. Such tasks are usually done by prompting a small model, which decides well only after reasoning at hundreds of tokens (System 2), or by a general decision model, a second model to serve (System 1). An adapter is System 1.5, answering in a few tokens on the served model, and prompt2adapter supplies its training data without people labeling every row or trusting one teacher. Three open weight teachers write and label rows blind, the practitioner reviews the rows they split on or certifies the rest, and each adapter is scored against prompting and a decision model. The same pages run on a GPU server or entirely on an Apple silicon laptop, keeping a practitioner's",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Khoi-Nguyen Tran, Frederick Reiss, Marina Danilevsky",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921665Z"
+    },
+    {
+      "id": "discovery-f83bf628afc056892d3a",
+      "title": "Programmatic Inference: Compiling Language-Model Requests into Self-Verifying Programs",
+      "url": "https://arxiv.org/abs/2612.08326",
+      "summary": "arXiv:2612.08326v1 Announce Type: new Abstract: Conventional language-model inference treats each request as a single answer-generation task, making it difficult to verify individual requirements, localize failures, or repair only the part that failed. We introduce \\emph{Programmatic Inference} (ProgInf), an inference paradigm in which a model compiles a bounded natural-language request into an executable, request-specific program. The model synthesizes the complete program, including any decomposition, dependencies, control flow, instruction-derived verifiers, and local repair policy. Each program is scoped to one request, performs deterministic operations in Python, and delegates semantic operations to language-model calls. We train program generators from Granite-4.1-3B and Granite-4.1-8B through supervised fine-tuning followed by GRPO, rewarding answer quality and program constructio",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Shanmukha Guttula, Yi Zho, Rohan Kulkarni, Sadhana Kumaravel, Siva Sankalp Patel, Kshitij Fadnis, Sara Rosenthal, Sungeun An, Chad DeLuca, Hima Patel, Danish Contractor",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921756Z"
+    },
+    {
+      "id": "discovery-7498af8b6cba29764658",
+      "title": "Measuring Systems Frailty in LLM-Based Clinical Tools: A Label-Free Framework for Detecting Interpretive Instability, Applied to ARDS Factor Extraction",
+      "url": "https://arxiv.org/abs/2612.08335",
+      "summary": "arXiv:2612.08335v1 Announce Type: new Abstract: Large language models (LLMs) increasingly extract structured clinical information from free text using domain expert-authored natural-language specifications, yet repeated application of the same specification to the same text may yield different categorical interpretations. We developed a label-free framework for auditing the repeatability of LLM interpretations of clinician-authored factor specifications. We evaluated 19 radiographic factor specifications relevant to acute respiratory distress syndrome (ARDS) using 276 chest radiograph reports in a primary cohort and 250 MIMIC-CXR reports in an external cohort. Two locally deployed LLMs were evaluated at temperatures 0.3 and 0.7 with five independent generations per report-factor-model-temperature combination. Repeatability was characterized using unanimity, mean pairwise agreement, norma",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Jason Lubken, Mary M. Lucas, Shasshank Sethuraman, Barry D. Fuchs",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921851Z"
+    },
+    {
+      "id": "discovery-234954be239bb2854a38",
+      "title": "Sufficient Before Necessary: Redundant Visual Pathways in Vision-Language Models",
+      "url": "https://arxiv.org/abs/2612.08358",
+      "summary": "arXiv:2612.08358v1 Announce Type: new Abstract: How do vision-language models (VLMs) use information from images? In this paper, we run a suite of interpretability experiments on three VLMs (Emu3-Chat, Janus-Pro, and Qwen2.5-VL) doing an object recognition task to investigate how information from images becomes verbalizable in models. Our primary empirical approach is patching activations between model runs with real images and model runs with a blank image. We show that earlier layer activations have sufficient visual evidence for object recognition when patched into a model with a blank image, and later layer activations have necessary visual information, where patching in blank image activations degrades the text output. We also show that this sufficiency-necessity difference arises from redundant visual evidence streams: in a real-image run, patching either the residual stream activa",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Yuanao Wang, Isabel Papadimitriou",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.921933Z"
+    },
+    {
+      "id": "discovery-98fdca4c3e499c1e7bfe",
+      "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+      "url": "https://arxiv.org/abs/2612.08376",
+      "summary": "arXiv:2612.08376v1 Announce Type: new Abstract: As Large Language Models (LLMs) take part in human co-creation and group decision-making, they must be able to trace where an idea came from and what became of it. However, current evaluations of LLM creativity focus on the creative product, leaving the deliberative process, how ideas spark, drift and resolve, unmeasured. Tracing this process is a problem of credit assignment. In a long deliberation, the turn that first introduces an idea is often a passing remark, and its fate is often never stated. We present CreativeTrace, to our knowledge the first benchmark for turn-level idea provenance and credit assignment in real multi-party deliberation. It traces 8,667 ideas turn by turn through 246 meetings in over 100k annotated records. The benchmark contains 61,718 natural-length items and 12,256 paired 128k-context variants. Answers comprise",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Jiazheng Li, Xiaotian Su, Dylan Banarse, Amal Rannen-Triki, Ulrich Paquet, Rida Qadri, Daphne Ippolito, Sian Gooding, Kory Mathewson, Laura Rimell, Piotr Mirowski",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.922026Z"
+    },
+    {
+      "id": "discovery-11a110f53e437cabefed",
+      "title": "What LLM Agreement Can and Cannot Do for Grammatical Error Correction: Corpus Construction and Reference-Based Evaluation",
+      "url": "https://arxiv.org/abs/2612.08502",
+      "summary": "arXiv:2612.08502v1 Announce Type: new Abstract: Multiple large language models (LLMs) can now correct the same learner text at little cost. When they agree, how useful is that agreement for building grammatical error correction corpora and the references used to evaluate systems? We argue that agreement should be recorded as evidence, not used as a verdict. Each edit is stored with the models that proposed it. Edits that most models share form the correction target, and edits they dispute stay open. We examine this framework at the two ends of reference availability, with Chinese learner sentences that have about ten human corrections each (YACLC) and French texts by Swedish schoolchildren that have none (WIF). Agreement carries real information. The more models propose an edit, the more annotators make it, and a model agrees with an annotator about as well as another annotator does. Wit",
+      "published_at": "2026-12-08T05:00:00Z",
+      "author": "Mengyang Qiu, Yuchen Li, Yang Gu, Zihao Huang, Jungyeul Park",
+      "source_id": "arxiv-cl",
+      "source_name": "arXiv · Computation and Language",
+      "topic": "语言、认知与计算",
+      "kind": "paper",
+      "discovered_at": "2026-12-08T20:30:36.922113Z"
+    }
+  ]
 }
