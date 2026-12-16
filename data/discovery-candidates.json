@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T20:30:36.769480Z",
+  "generated_at": "2026-12-16T03:46:43.900634Z",
   "lookback_days": 21,
   "source_status": [
     {
       "id": "arxiv-ai",
       "name": "arXiv · Artificial Intelligence",
       "ok": true,
-      "items": 0
+      "items": 12
     },
     {
       "id": "arxiv-cl",
       "name": "arXiv · Computation and Language",
       "ok": true,
-      "items": 12
+      "items": 0
     },
     {
       "id": "arxiv-cy",
@@ -40,8 +40,164 @@
       "error": "HTTP Error 403: Forbidden"
     }
   ],
-  "candidate_count": 12,
+  "candidate_count": 24,
   "candidates": [
+    {
+      "id": "discovery-97604711e9c8c47638e9",
+      "title": "Is It Culture or Numbers? Disentangling Cultural Bias from Numerical Fragility in LLM Mathematical Reasoning",
+      "url": "https://arxiv.org/abs/2612.19048",
+      "summary": "arXiv:2612.19048v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly evaluated not only for their mathematical reasoning ability but also for whether this ability generalizes equitably across cultural contexts. Recent studies have reported lower mathematical reasoning accuracy when standard benchmarks are culturally adapted to non-Western settings, interpreting this degradation as evidence of cultural bias in mathematical reasoning. However, cultural adaptation often modifies more than cultural semantics: replacing currencies, measurement units, and quantities can simultaneously introduce substantial numerical perturbations, making it difficult to determine whether performance degradation is caused by culture or by changes to the numerical structure of the problem. For every problem, we independently manipulate two dimensions: cultural entities, including names, ",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Kiran Pradeep, Aditya Tomar, Nihar Ranjan Sahoo, Pushpak Bhattacharyya",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.067628Z"
+    },
+    {
+      "id": "discovery-f207636e011048d53b23",
+      "title": "The Last Mile of Model Safety: Targeted Model Repair",
+      "url": "https://arxiv.org/abs/2612.19057",
+      "summary": "arXiv:2612.19057v1 Announce Type: new Abstract: An organization may depend on a foundation model that meets its requirements for capability, latency, infrastructure, and workflow integration, yet fails one bounded behavioral requirement. It then needs to correct the failed behavior without reopening behavior it has already tested and approved. We study targeted model repair: a controlled offline update to an existing checkpoint, evaluated against a specification of what must change and what must remain intact. We turn an audit or production finding into a scoped correction, regression-test the resulting checkpoint, and return it with the evidence needed to accept, revise, or reject it. We apply the workflow to two selectivity problems, multilingual safety and cybersecurity assistance. Both repairs improve their target and carry a cost elsewhere: the multilingual repair raises benign over",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Pratinav Seth, Ashim Dhor, Saisab Sadhu, Soham Bhattacharjee, Hem Gosalia, Vinay Kumar Sankarapu",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.067707Z"
+    },
+    {
+      "id": "discovery-9c5aea9d2aebd2f4293b",
+      "title": "CloudGym: Can AI Agents Manage Shared Cloud Infrastructure?",
+      "url": "https://arxiv.org/abs/2612.19067",
+      "summary": "arXiv:2612.19067v1 Announce Type: new Abstract: Managing cloud infrastructure requires substantial expertise and operational effort, motivating automation with AI agents. As cloud infrastructure is inherently shared, cloud management agents must coordinate with other participants whose actions can invalidate their plans or block their operations. Existing evaluations largely focus on static plans or isolated execution, leaving coordination in shared environments insufficiently tested. We present CloudGym, a benchmark for evaluating cloud management agents in live, shared cloud infrastructure, with 102 cases spanning 19 AWS services and 65 resource types. Each case introduces controlled concurrent participants whose actions create incompatible requirements, ambiguous targets, or temporary execution conflicts. Semantic oracles use initial and final cloud states and the record of activated ",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Minghao Li, Ziqian Liu, Daqian Ding, Ziyu Mao, Xiangrui Yang, Si Qin, Tianyin Xu, Yiming Qiu",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.067777Z"
+    },
+    {
+      "id": "discovery-d8356c3310adc2b8aa56",
+      "title": "ProSGS: Spatiotemporal Turbulence Generation via Probabilistic Subgrid-Scale Closure",
+      "url": "https://arxiv.org/abs/2612.19157",
+      "summary": "arXiv:2612.19157v1 Announce Type: new Abstract: Existing diffusion-based approaches for physical modeling often produce overly smooth turbulent flow fields with degraded fine-scale structures. A resolved turbulent flow can admit many plausible fine-scale realizations, making their generation particularly challenging. To address this, we propose ProSGS, a physics-guided diffusion framework that reformulates subgrid-scale (SGS) closure as a physics-aligned generative process. ProSGS uses hierarchical large eddy simulation (LES) filtering as the primary forward degradation, defining resolved-flow targets at successive scales. The reverse process progressively reconstructs unresolved SGS structures from coarse representations, enabling high-fidelity spatiotemporal flow generation. The filtered targets support physics-informed regularization at each scale during training, helping preserve spe",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Can Yang, Xin Zhang, Zhenzhong Wang, Donglin Cao, Dazhen Lin, Min Jiang",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.067833Z"
+    },
+    {
+      "id": "discovery-4a7ce052dc1b0f5807f3",
+      "title": "Position: A Blueprint for the Reflect-Abstract-Integrate Architecture for Agent Self-Evolution from Production Failures",
+      "url": "https://arxiv.org/abs/2612.19200",
+      "summary": "arXiv:2612.19200v1 Announce Type: new Abstract: Production AI agents fail regularly on multi-step tasks, yet most agent frameworks discard failure information after logging an error. We propose the Reflect-Abstract-Integrate (RAI) architecture for parameter-free agent self-evolution from production failures. Reflect performs causal chain extraction on a failed trajectory, identifying the step at which execution diverged from the goal state instead of only recording that the episode failed. Abstract generalizes the resulting causal chain into a transferable conditional avoidance rule by replacing task-specific identifiers with structural type variables, so that a single failure can inform structurally similar tasks in other domains. Integrate continually maintains the resulting rule set through importance weighting, accumulating each rule's measured contribution to failure prevention over",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Rudrendu Kumar Paul, Sourav Nandy",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.067903Z"
+    },
+    {
+      "id": "discovery-2f381ea358463eb2cd70",
+      "title": "Development and Empirical Evaluation of an LLM-Based Review Support System for University Mathematics Entrance Examinations",
+      "url": "https://arxiv.org/abs/2612.19215",
+      "summary": "arXiv:2612.19215v1 Announce Type: new Abstract: We developed EXAMCHECKER, a large language model (LLM)-based review support system for mathematics entrance examination problems. It divides review into stages, controls the information available to each stage, and records inputs, outputs, and execution conditions for traceability and verification. We conducted ten runs per model in Standard mode using locally deployed Qwen3.8:27B and cloud-based GPT-6 Luna, comparing M0 without and M1 with an AI-generated independent solution. The evaluation included 24 problems (60 subquestions) from two years of Hirosaki University mathematics entrance examinations and eight mutation cases (24 subquestions), including the original case (Case 0), derived from a single original problem and answer. For the 24 published examination problems and their target answers, both models had a false positive rate (FPR",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Shintaro Mori, Yuto Nogata, Haruto Saito",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.067972Z"
+    },
+    {
+      "id": "discovery-bd5bbee8ec7f4698dbc6",
+      "title": "Sphota-240M Technical Report: Meaning-First Language Modelling at Sub-Billion Scale",
+      "url": "https://arxiv.org/abs/2612.19228",
+      "summary": "arXiv:2612.19228v1 Announce Type: new Abstract: We present Sphota-240M, a 240-million-parameter language model built on the premise that meaning should be maintained as an explicit, evolving computational state rather than left as a by-product of the token sequence that expresses it. The model is pretrained and mid-trained on roughly 2T tokens, extended from a 2K to a 48K-token context window, and post-trained with supervised fine-tuning on a structured reasoning curriculum, two stages of reinforcement learning with verifiable rewards, and a safety-alignment stage. Across 16 standard benchmarks Sphota-240M averages 54.82, the highest of the seven sub-billion-parameter models we evaluate and 4.01 points above LFM2-700M, a model with 2.9x as many parameters. It leads all four IFEval measures (79.1 prompt-level strict) while using a fraction of the training tokens reported for its closest c",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Mannas AI, :, Durga Sankari S., Parshva Runwal, Hryadyansh Saraswat, Vatsal Hariramani, Mahir Jain, Aditya Ray Mishra, Uthamkumar, Lakshya Saini, Siddharth Panwar, Sandeep Singh",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.068039Z"
+    },
+    {
+      "id": "discovery-b4d8dad697ca9cacb4ef",
+      "title": "Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy",
+      "url": "https://arxiv.org/abs/2612.19234",
+      "summary": "arXiv:2612.19234v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) are increasingly deployed as empathetic agents in companionship and psychological support. However, generating warm and supportive responses does not necessarily imply an accurate understanding of how a person actually feels. Existing empathy evaluations largely rely on explicit facial expressions and behavioral cues, while treating predefined answers as ground truth. This raises a fundamental yet underexplored question: when a persons face is not visible, can MLLMs accurately infer their internal affective state from the surrounding context? To investigate this question, we introduce PhysioToM, a hierarchical benchmark grounded in the empathic accuracy paradigm. PhysioToM integrates eight public datasets with a newly collected stimulus response dataset and evaluates three complementary capabilities:",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Jinhao Song, Shan Liang, Yiqun Yue, Zhuhuayang Zhang, Zewei Li",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.068101Z"
+    },
+    {
+      "id": "discovery-ab37af28572f67877617",
+      "title": "Measuring Rare Events with LLM Judges: Challenges and Practical Mitigations",
+      "url": "https://arxiv.org/abs/2612.19275",
+      "summary": "arXiv:2612.19275v1 Announce Type: new Abstract: Large platforms use LLM judges and sampled human review to monitor rare events, but limited review budgets can make prevalence estimates hard to interpret. We study a common workflow that scores traffic and reviews samples of flagged and unflagged items, quantifying how sampling, annotation discrepancies, and judge performance affect weekly estimates and comparisons over time. In an illustrative base case, uncertainty about missed events accounts for over 99\\% of sampling variance, giving a 37\\% relative standard error despite a million scored items, and nominal 95\\% intervals cover prevalence only 26\\% of the time. We examine three mitigations: allocating review using auxiliary classifier scores, pooling unflagged reviews across weeks, and intervals that account for unobserved misses. We highlight their benefits and limitations, helping pr",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Sanket Bhat, Taha Bahadori",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.068146Z"
+    },
+    {
+      "id": "discovery-c164b94a6de74f82bfa7",
+      "title": "Continual evolution of TCR-pMHC binding prediction with a multi-agent virtual dry-wet loop",
+      "url": "https://arxiv.org/abs/2612.19276",
+      "summary": "arXiv:2612.19276v1 Announce Type: new Abstract: Predicting T-cell receptor (TCR) recognition of peptide-major histocompatibility complex (pMHC) targets facilitates antigen discovery, vaccine design and immunotherapy. Progress comes from advances in computational modeling and wet-lab experiments, yet the two communities remain poorly connected, leaving predictors slow to incorporate new experimental data and predictions struggling to reach wet-lab researchers. To bridge this divide, we present Agentic-TPH, a multi-agent framework establishing a virtual dry-wet loop across distributed laboratories. Specialized agents continuously curate binding data from new studies, retrain predictors and recommend candidate pMHCs and TCRs to researchers. Agentic-TPH assembled a cross-species paired TCR-pMHC dataset 3.15 times the largest published, achieved relative AUROC gains from continual updates of ",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Yuyan Zhang, Yiling Zhou, Xinyuan Zhu, Jiadong Lu, Xinting Hu, Fuli Feng",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.068197Z"
+    },
+    {
+      "id": "discovery-b7e5a0f931ea5a14070f",
+      "title": "Restorative Swarming: Decomposing Behavioral Rehabilitation in LLM Agent Networks",
+      "url": "https://arxiv.org/abs/2612.19277",
+      "summary": "arXiv:2612.19277v1 Announce Type: new Abstract: As LLM agents increasingly operate in multi-agent settings with limited oversight and no single point of control, adversarial agents that violate community norms or infringe on shared infrastructure create a governance problem. Disciplinary responses such as blocking require direct control over the rogue that the intervener may lack. We propose restorative swarming, in which a coordinated swarm of benevolent agents pressures a rogue with cooperative actions and reflective messages. To ask how any shift is maintained, we apply a phased protocol centered on a withdrawal phase, crossed with a memory-clearing manipulation (a laboratory diagnostic that wipes the rogue's context at withdrawal). Together they distinguish three operational patterns: (1) cooperation that rebuilds from an empty context; (2) cooperation held by the retained context; a",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Lamogha Chiazor, Jasmina Gajcin, Elizabeth Daly",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.068280Z"
+    },
+    {
+      "id": "discovery-06fcd567a554848849b1",
+      "title": "Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study",
+      "url": "https://arxiv.org/abs/2612.19294",
+      "summary": "arXiv:2612.19294v1 Announce Type: new Abstract: Large language models are increasingly used to rewrite code inside compilers, where flawed rewrites still compile while silently altering program behavior. Pairing the model with a formal checker is meant to prevent this, yet we find that checker approval does not guarantee correctness. Examining LLM-VeriOpt, an LLVM optimizer that uses Alive2 both in its training reward and as its output gate, we show that on loops, approval and correctness quietly diverge. In the system's released benchmark outputs, 46 of 65 checker-approved loop rewrites (71%) fail a deeper check, and 32 produce wrong results when run; a factorial function, for example, returns 2 instead of 6. Regenerating the rewrites reproduces this failure. In practice, the flaw is invisible: under Alive2's default loop bound, which the system keeps, these errors raise no warning, and",
+      "published_at": "2026-12-15T05:00:00Z",
+      "author": "Boyang Yi, Ningning Xu",
+      "source_id": "arxiv-ai",
+      "source_name": "arXiv · Artificial Intelligence",
+      "topic": "人工智能与智能体",
+      "kind": "paper",
+      "discovered_at": "2026-12-16T03:46:44.068346Z"
+    },
     {
       "id": "discovery-26cec31776da4a0e7827",
       "title": "DECAL: A Consistency and Decomposition Theory for Aspect-Level Alignment Evaluation of Multi-Modal Image Generation",
