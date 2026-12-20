@@ -16,6 +16,11 @@ const discoveryConfig = JSON.parse(fs.readFileSync("config/idea-discovery-source
 const discoveryData = JSON.parse(fs.readFileSync("data/discovery-candidates.json", "utf8"));
 const workflow = fs.readFileSync(".github/workflows/deploy-pages.yml", "utf8");
 assert.match(html, /id="main"/);
+assert.match(html, /定义只说明一个概念应当具备什么/);
+assert.doesNotMatch(html, /"why":"条件命题不保证前件成立。"/);
+assert.match(shell, /v55-course-results/);
+assert.match(shell, /body\.classList\.remove\("v55-home"\)/);
+assert.match(html, /position:fixed;left:12px;right:12px;bottom:12px/);
 assert.match(html, /assets\/js\/v55-shell\.js/);
 assert.match(html, /assets\/js\/v56-learning-path\.js/);
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];

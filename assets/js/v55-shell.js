@@ -62,7 +62,7 @@
   function renderHome(){
     document.body.classList.add("v55-home");
     const header=document.querySelector("body>header");
-    if(header)header.innerHTML='<div class="v55-brand"><span class="v55-mark">P</span><div><strong>Philosophy Lab</strong><small>PERSONAL PHILOSOPHY LEARNING & RESEARCH</small></div></div><span class="spacer"></span><div class="v55-header-actions"><button onclick="home()">总览</button><button onclick="learningPathV56()">学习路径</button><button onclick="advancedHome()">进阶课程</button><button onclick="glossary()">术语索引</button><button onclick="v55LegacyHome()">旧版功能目录</button></div>';
+    if(header)header.innerHTML='<button type="button" id="menu" class="v55-menu" onclick="document.querySelector(\'aside\').classList.toggle(\'open\')">☰ 目录</button><div class="v55-brand"><span class="v55-mark">P</span><div><strong>Philosophy Lab</strong><small>PERSONAL PHILOSOPHY LEARNING & RESEARCH</small></div></div><span class="spacer"></span><div class="v55-header-actions"><button onclick="home()">总览</button><button onclick="learningPathV56()">学习路径</button><button onclick="advancedHome()">进阶课程</button><button onclick="glossary()">术语索引</button><button onclick="v55LegacyHome()">旧版功能目录</button></div>';
     const m=metricData();
     const done=typeof state!=="undefined"&&Array.isArray(state.done)?state.done:[];
     const last=typeof state!=="undefined"&&Number.isInteger(state.last)&&state.last>=0&&state.last<28?state.last:0;
@@ -74,13 +74,63 @@
       return '<section class="v55-workspace" data-workspace="'+w.id+'"><div class="v55-workspace-top"><span class="v55-workspace-icon">'+w.icon+'</span><h3>'+w.title+'</h3></div><p>'+w.desc+'</p><div class="v55-tools">'+tools+'</div></section>';
     }).join("");
     const main=document.getElementById("main");if(!main)return;
-    main.innerHTML='<div class="v55-hero"><section class="v55-hero-copy"><div class="v55-kicker">A SPACE FOR THINKING, NOT JUST LEARNING</div><h1>用哲学理解世界，<br>也重新审视自己的观点。</h1><p>从概念学习、逻辑分析到独立研究。让每一个观点都有清晰的前提、可靠的证据，以及接受反驳的空间。</p><div class="v55-hero-cta"><button class="primary" onclick="show('+resume+')">'+resumeLabel+' →</button><button onclick="learningPathV56()">查看学习路径</button><button onclick="v55Open(\'socraticTutor\')">进入苏格拉底导师</button></div></section><aside class="v55-hero-side"><div><div class="v55-kicker">YOUR LEARNING SPACE</div><h3>学习概况</h3><p class="muted">进度保存在当前浏览器中。</p></div><div class="v55-metrics"><div class="v55-metric"><strong>47</strong><span>基础与进阶课程</span></div><div class="v55-metric"><strong>06</strong><span>核心工作区</span></div><div class="v55-metric"><strong>'+m.base+'/28</strong><span>基础课程已完成</span></div><div class="v55-metric"><strong>'+m.advanced+'/19</strong><span>进阶课程已完成</span></div></div></aside></div><div class="v55-section-head"><div><h2>工作区</h2><p>按学习目标组织现有功能，原有工具和课程均予以保留。</p></div></div><div class="v55-search"><input id="v55-search" type="search" placeholder="搜索工作区和工具，例如：意识、贝叶斯、论文、论证…" oninput="v55Filter(this.value)"></div><div class="v55-workspaces">'+cards+'</div><div id="v55-empty" class="v55-empty">没有找到匹配的工具。试试其他关键词。</div><div class="v55-section-head"><div><h2>常用入口</h2><p>从学习、复习和研究中快速开始。</p></div></div><div class="v55-quick"><button onclick="review()"><b>复习中心</b><span>回顾待复习概念与课程测验</span></button><button onclick="researchHub43()"><b>研究档案</b><span>继续整理研究问题、论证和资料</span></button><button onclick="backup()"><b>备份学习数据</b><span>导出当前浏览器中的个人记录</span></button></div><div class="v55-footer"><span>PHILOSOPHY LAB · V5.6</span><span>独立思考 · 清晰论证 · 持续修正</span><span>本地数据不会自动跨设备同步</span></div>';
+    main.innerHTML='<div class="v55-hero"><section class="v55-hero-copy"><div class="v55-kicker">A SPACE FOR THINKING, NOT JUST LEARNING</div><h1>用哲学理解世界，<br>也重新审视自己的观点。</h1><p>从概念学习、逻辑分析到独立研究。让每一个观点都有清晰的前提、可靠的证据，以及接受反驳的空间。</p><div class="v55-hero-cta"><button class="primary" onclick="show('+resume+')">'+resumeLabel+' →</button><button onclick="learningPathV56()">查看学习路径</button><button onclick="v55Open(\'socraticTutor\')">进入苏格拉底导师</button></div></section><aside class="v55-hero-side"><div><div class="v55-kicker">YOUR LEARNING SPACE</div><h3>学习概况</h3><p class="muted">进度保存在当前浏览器中。</p></div><div class="v55-metrics"><div class="v55-metric"><strong>47</strong><span>基础与进阶课程</span></div><div class="v55-metric"><strong>06</strong><span>核心工作区</span></div><div class="v55-metric"><strong>'+m.base+'/28</strong><span>基础课程已完成</span></div><div class="v55-metric"><strong>'+m.advanced+'/19</strong><span>进阶课程已完成</span></div></div></aside></div><div class="v55-section-head"><div><h2>工作区</h2><p>按学习目标组织现有功能，原有工具和课程均予以保留。</p></div></div><div class="v55-search"><input id="v55-search" type="search" placeholder="搜索课程、术语或工具，例如：意识、贝叶斯、论证…" oninput="v55Filter(this.value)"></div><div id="v55-course-results" class="v55-course-results" hidden></div><div class="v55-workspaces">'+cards+'</div><div id="v55-empty" class="v55-empty">没有找到匹配的课程或工具。试试其他关键词。</div><div class="v55-section-head"><div><h2>常用入口</h2><p>从学习、复习和研究中快速开始。</p></div></div><div class="v55-quick"><button onclick="review()"><b>复习中心</b><span>回顾待复习概念与课程测验</span></button><button onclick="researchHub43()"><b>研究档案</b><span>继续整理研究问题、论证和资料</span></button><button onclick="backup()"><b>备份学习数据</b><span>导出当前浏览器中的个人记录</span></button></div><div class="v55-footer"><span>PHILOSOPHY LAB · V5.6</span><span>独立思考 · 清晰论证 · 持续修正</span><span>本地数据不会自动跨设备同步</span></div>';
     document.title="Philosophy Lab V5.6 · 个人哲学研究系统";
   }
   window.v55Open=function(key){const fn=actions[key];if(typeof fn!=="function"){console.warn("Unknown Philosophy Lab action:",key);return;}document.body.classList.remove("v55-home");fn();};
-  window.v55Filter=function(query){const q=String(query||"").trim().toLowerCase();let shown=0;document.querySelectorAll(".v55-workspace").forEach(function(card){let n=0;card.querySelectorAll(".v55-tool").forEach(function(tool){const match=!q||tool.dataset.search.indexOf(q)>=0||card.querySelector("h3").innerText.toLowerCase().indexOf(q)>=0;tool.hidden=!match;if(match)n++;});card.hidden=n===0;if(n)shown++;});const empty=document.getElementById("v55-empty");if(empty)empty.style.display=shown?"none":"block";};
+  window.v55Filter=function(query){
+    const q=String(query||"").trim().toLowerCase();
+    let shown=0;
+    document.querySelectorAll(".v55-workspace").forEach(function(card){
+      let n=0;
+      card.querySelectorAll(".v55-tool").forEach(function(tool){
+        const match=!q||tool.dataset.search.indexOf(q)>=0||card.querySelector("h3").innerText.toLowerCase().indexOf(q)>=0;
+        tool.hidden=!match;
+        if(match)n++;
+      });
+      card.hidden=n===0;
+      if(n)shown++;
+    });
+    const box=document.getElementById("v55-course-results");
+    const hits=[];
+    if(q&&typeof lessons!=="undefined"){
+      const seen={};
+      lessons.forEach(function(lesson,index){
+        const hay=[lesson.title,lesson.question,lesson.body,lesson.case,lesson.counter,(lesson.terms||[]).join(" "),lesson.reading||""].join(" ").toLowerCase();
+        if(hay.indexOf(q)>=0){seen[index]=true;hits.push({index:index,title:lesson.title,note:"第 "+(index+1)+" 课 · "+(typeof modules!=="undefined"?modules[Math.floor(index/4)]:"基础课程")});}
+      });
+      if(typeof termInfo!=="undefined"){
+        Object.keys(termInfo).forEach(function(term){
+          const info=termInfo[term]||[];
+          const hay=(term+" "+info.join(" ")).toLowerCase();
+          if(hay.indexOf(q)<0)return;
+          lessons.forEach(function(lesson,index){
+            if(seen[index]||(lesson.terms||[]).indexOf(term)<0)return;
+            seen[index]=true;
+            hits.push({index:index,title:lesson.title,note:"术语 · "+term});
+          });
+        });
+      }
+    }
+    if(box){
+      if(!q||!hits.length){box.hidden=true;box.innerHTML="";}
+      else{
+        box.hidden=false;
+        box.innerHTML='<p class="muted">找到 '+hits.length+' 节相关课程</p>'+hits.slice(0,8).map(function(hit){
+          return '<button type="button" class="v55-course-hit" onclick="show('+hit.index+')"><b>'+hit.title+'</b><small>'+hit.note+'</small></button>';
+        }).join("");
+      }
+    }
+    const empty=document.getElementById("v55-empty");
+    if(empty)empty.style.display=(shown||hits.length)?"none":"block";
+  };
   window.v55LegacyHome=function(){document.body.classList.remove("v55-home");if(typeof window.v55LegacyHomeFn==="function")window.v55LegacyHomeFn();};
   window.v55LegacyHomeFn=window.home;
   window.home=renderHome;
+  if(typeof refreshView==="function"){
+    const baseRefresh=refreshView;
+    window.refreshView=function(){document.body.classList.remove("v55-home");baseRefresh();};
+    refreshView=window.refreshView;
+  }
   renderHome();
 })();
