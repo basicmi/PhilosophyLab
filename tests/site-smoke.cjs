@@ -30,6 +30,16 @@ for(const opening of lessonOpenings){
   assert.ok(opening.question&&opening.example);
   assert.ok(opening.terms.length>=2&&opening.terms.length<=3);
 }
+const lessonMatch=html.match(/const lessons=(\[[\s\S]*?\]);\n/);
+assert.ok(lessonMatch);
+const basicLessons=vm.runInNewContext(lessonMatch[1]);
+assert.equal(basicLessons.length,28);
+for(const lesson of basicLessons){
+  assert.ok(lesson.body.split("\n\n").length>=3);
+  assert.ok(lesson.counter.length>20);
+}
+assert.match(html, /这里不再重复全文/);
+assert.match(html, /不能确认每个时间点对应哪一段发言/);
 assert.match(html, /assets\/js\/v55-shell\.js/);
 assert.match(html, /assets\/js\/v56-learning-path\.js/);
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
