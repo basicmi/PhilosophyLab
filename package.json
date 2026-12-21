@@ -1,10 +1,10 @@
 {
   "name": "philosophy-lab",
-  "version": "7.10.0",
+  "version": "7.11.0",
   "private": true,
   "scripts": {
     "test": "node tests/site-smoke.cjs",
-    "check": "node --check assets/js/v55-shell.js && node --check assets/js/v56-learning-path.js && node --check assets/js/idea-observatory-storage.js && node --check assets/js/idea-observatory-domain.js && node --check assets/js/idea-observatory-services.js && node --check assets/js/idea-observatory-components.js && node --check assets/js/v60-idea-observatory.js",
+    "check": "node --check assets/js/v55-shell.js && node --check assets/js/v56-learning-path.js && node --check assets/js/idea-observatory-data.js && node --check assets/js/idea-observatory-storage.js && node --check assets/js/idea-observatory-domain.js && node --check assets/js/idea-observatory-services.js && node --check assets/js/idea-observatory-components.js && node --check assets/js/v60-idea-observatory.js",
     "test:discovery": "python -m unittest discover -s tests -p 'test_discovery*.py' -v"
   }
 }

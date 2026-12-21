@@ -12,8 +12,9 @@ const seeds=[
 ["wolfram-07","计算不可约性是否为自由意志留下空间？","自由意志与决定论","44:59–46:17","即使底层规则是确定的，计算不可约性也可能使行为无法被外部观察者提前预测。",["人的行为可能由底层物理规则决定。","复杂过程可能无法被有效简化或提前预测。","外部观察者需要实际运行过程才能知道行为结果。"],["不可预测性与自由意志之间是否存在逻辑跳跃？","自由意志需要不可预测性，还是理由响应能力与自主性？"],"不可预测性不等于自由意志；随机数生成器同样可能不可预测，却不因此拥有意志。",["Free Will","Determinism","Compatibilism"]],
 ["wolfram-08","AI 是否会成为一种需要共存的新文明？","AI 与社会哲学","46:17–51:55","高度复杂的 AI 可能产生难以完全预测的行为，人类需要发展与之共存的治理方式。",["复杂计算系统可能出现难以预见的行为。","能力与可预测性之间可能存在张力。","人类或许需要建立与 AI 共存的制度与边界。"],["不可预测的内部过程是否意味着无法治理？","可验证边界、沙箱、权限控制能否兼顾能力与安全？"],"内部行为不可完全预测，不等于外部行动不可约束；权限控制、监控、形式化约束和故障隔离仍可发挥作用。",["AI Governance","Agency","Safety"]]
 ];
-function db(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");return {inbox:Array.isArray(d.inbox)?d.inbox:[],accepted:Array.isArray(d.accepted)?d.accepted:[],rejected:Array.isArray(d.rejected)?d.rejected:[],sessions:Array.isArray(d.sessions)?d.sessions:[],projects:Array.isArray(d.projects)?d.projects:[],active:d.active||null};}catch(e){return {inbox:[],accepted:[],rejected:[],sessions:[],projects:[],active:null};}}
-function put(d){localStorage.setItem(KEY,JSON.stringify(d));}
+const researchData=window.PhilosophyResearchData;
+function db(){return researchData.readResearchData(localStorage.getItem(KEY));}
+function put(d){localStorage.setItem(KEY,researchData.encodeResearchData(d));}
 function init(){const d=db();if(!d.inbox.length&&!d.accepted.length&&!d.rejected.length){d.inbox=seeds.map(s=>({id:s[0],title:s[1],topic:s[2],timestamp:s[3],claim:s[4],argument:s[5],questions:s[6],counter:s[7],tags:s[8],source:"Stephen Wolfram · Computational Universe Talk",kind:"talk",status:"inbox",discussion:"",position:"",confidence:"",createdAt:"2026-12-02"}));put(d);}render();}
 function renderPositionHistory(x){
 const history=Array.isArray(x.positionHistory)?x.positionHistory:[];
@@ -468,37 +469,9 @@ const d=db(),item=d.accepted.find(v=>v.id===x.id);if(item){item.graphLinks=Array
 render();
 };
 }
-function exportData(){const d=db(),blob=new Blob([JSON.stringify({schema:KEY,exportedAt:new Date().toISOString(),...d},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="philosophy-idea-observatory-backup.json";a.click();URL.revokeObjectURL(url);}
-function validateBackup(payload){
-if(!payload||typeof payload!=="object"||Array.isArray(payload)||payload.schema!==KEY)return "备份文件类型或版本不匹配。";
-for(const key of ["inbox","accepted","rejected","sessions","projects"]){
-if(key==="projects"&&payload.projects===undefined)continue;
-if(!Array.isArray(payload[key]))return "备份缺少有效的 "+key+" 数据。";
-if(payload[key].some(item=>!item||typeof item!=="object"||Array.isArray(item)||typeof item.id!=="string"||!item.id.trim()))return key+" 中存在无效记录，未导入任何数据。";
-const ids=payload[key].map(item=>item.id);if(new Set(ids).size!==ids.length)return key+" 中存在重复 ID，未导入任何数据。";
-}
-const ideaIds=new Set();
-for(const key of ["inbox","accepted","rejected"])for(const item of payload[key]){
-if(ideaIds.has(item.id))return "同一思想 ID 出现在多个状态中，请先修复备份。";ideaIds.add(item.id);
-for(const field of ["argument","questions","tags"])if(item[field]!==undefined&&!Array.isArray(item[field]))return "思想记录 "+item.id+" 的 "+field+" 格式无效。";
-for(const field of ["evidenceEntries","positionHistory","graphLinks"])if(item[field]!==undefined&&(!Array.isArray(item[field])||item[field].some(v=>!v||typeof v!=="object"||Array.isArray(v))))return "思想记录 "+item.id+" 的 "+field+" 格式无效。";
-}
-for(const p of payload.projects||[])for(const field of ["ideaIds","sessionIds"])if(p[field]!==undefined&&(!Array.isArray(p[field])||p[field].some(v=>typeof v!=="string")))return "项目关联格式无效："+p.id;
-if(payload.active!==null&&payload.active!==undefined&&typeof payload.active!=="string")return "备份中的当前选中项格式不正确。";
-return "";
-}
-function mergeBackupRecords(current,incoming){
-const ids=new Set(current.map(item=>item.id));
-return current.concat(incoming.filter(item=>!ids.has(item.id)));
-}
-function mergeResearchBackup(current,payload){
-const known=new Set([...current.inbox,...current.accepted,...current.rejected].map(x=>x.id)),merged={...current};
-for(const key of ["inbox","accepted","rejected"]){merged[key]=current[key].slice();for(const item of payload[key])if(!known.has(item.id)){merged[key].push(item);known.add(item.id);}}
-merged.sessions=mergeBackupRecords(current.sessions,payload.sessions);
-merged.projects=mergeBackupRecords(current.projects,payload.projects||[]);
-merged.active=known.has(current.active)?current.active:known.has(payload.active)?payload.active:null;
-return merged;
-}
+function exportData(){const d=db(),blob=new Blob([JSON.stringify(researchData.createBackup(d,new Date().toISOString()),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="philosophy-idea-observatory-backup.json";a.click();URL.revokeObjectURL(url);}
+function validateBackup(payload){return researchData.validateBackup(payload);}
+function mergeResearchBackup(current,payload){return researchData.mergeResearchBackup(current,payload);}
 async function importBackup(file){
 if(file.size>10*1024*1024){window.alert("备份文件超过 10 MB，已取消导入。");$("io-backup-file").value="";return;}
 try{
