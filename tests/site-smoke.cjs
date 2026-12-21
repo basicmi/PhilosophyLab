@@ -21,6 +21,15 @@ assert.doesNotMatch(html, /"why":"条件命题不保证前件成立。"/);
 assert.match(shell, /v55-course-results/);
 assert.match(shell, /body\.classList\.remove\("v55-home"\)/);
 assert.match(html, /position:fixed;left:12px;right:12px;bottom:12px/);
+assert.match(html, /lessonOpeningMarkup\(i\)/);
+const openingMatch=html.match(/const lessonOpenings=(\[[\s\S]*?\]);\n/);
+assert.ok(openingMatch);
+const lessonOpenings=vm.runInNewContext(openingMatch[1]);
+assert.equal(lessonOpenings.length,28);
+for(const opening of lessonOpenings){
+  assert.ok(opening.question&&opening.example);
+  assert.ok(opening.terms.length>=2&&opening.terms.length<=3);
+}
 assert.match(html, /assets\/js\/v55-shell\.js/);
 assert.match(html, /assets\/js\/v56-learning-path\.js/);
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
