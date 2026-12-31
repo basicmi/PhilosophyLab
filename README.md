@@ -100,3 +100,6 @@ A public `PhilosophyResearchServices.createResearchServices(domain)` factory now
 
 ### V7.10 UI components
 The first presentation-layer extraction provides `PhilosophyResearchComponents.createResearchComponents({esc, networkLayout})`, with shared navigation and local graph SVG rendering. Page-specific event handlers remain in the application module. Component tests cover navigation state, graph accessibility and HTML escaping. CI uses the full package syntax-check command to include all extracted modules. No data migrations or layout redesign in this release.
+
+### V7.11 Research data contract
+`PhilosophyResearchData` centralizes the stored record envelope, schema version, backup validation and safe merge. Legacy unversioned envelopes remain readable; the next explicit write or export includes `schemaVersion: 1`. Unsupported versions and invalid JSON fail rather than silently replacing the stored data. Record-level fields and existing storage keys remain unchanged. No automatic write on migration, and no change to the separate project draft storage.

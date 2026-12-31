@@ -7,6 +7,7 @@ const {chromium}=require("playwright");
  const page=await browser.newPage({acceptDownloads:true});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("http://127.0.0.1:4173/index.html");
+ assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchData));
  assert.ok(await page.evaluate(()=>!!window.PhilosophyProjectDrafts));
  assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchDomain));
  assert.ok(await page.evaluate(()=>!!window.PhilosophyResearchServices));
